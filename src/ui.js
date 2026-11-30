@@ -1,0 +1,137 @@
+import { fetchData } from "./plants.js";
+
+const plants = await fetchData();
+
+export function renderPlants() {
+  const parent = document.querySelector("#plantes");
+  plants.forEach((plant) => {
+    const card = document.createElement("article");
+    card.className =
+      "group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
+
+    const imageContainer = document.createElement("div");
+    imageContainer.className = "relative h-52 overflow-hidden bg-green-50";
+
+    const image = document.createElement("img");
+    image.src = plant.image;
+    image.alt = plant.name;
+    image.className =
+      "h-full w-full object-cover transition-transform duration-500 group-hover:scale-110";
+
+    imageContainer.appendChild(image);
+
+    const category = document.createElement("span");
+    category.textContent = plant.category;
+    category.className =
+      "absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#40961b] shadow-sm";
+
+    imageContainer.appendChild(category);
+
+    const stock = document.createElement("span");
+    stock.textContent = plant.quantity <= 5 ? "Stock critique" : "En stock";
+    stock.className =
+      plant.quantity <= 5
+        ? "absolute right-4 top-4 rounded-full bg-red-100 px-3 py-1.5 text-xs font-bold text-red-600"
+        : "absolute right-4 top-4 rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700";
+
+    imageContainer.appendChild(stock);
+    card.appendChild(imageContainer);
+
+    const info = document.createElement("div");
+    info.className = "p-5";
+
+    const name = document.createElement("h3");
+    name.textContent = plant.name;
+    name.className = "text-lg font-extrabold text-gray-800";
+
+    const scientificName = document.createElement("p");
+    scientificName.textContent = plant.scientificName;
+    scientificName.className = "mt-1 text-sm italic text-gray-400";
+
+    info.append(name, scientificName);
+
+    const exposure = document.createElement("div");
+    exposure.className = "mt-4 flex items-center gap-2 text-sm text-gray-500";
+
+    const sunIcon = document.createElement("i");
+    sunIcon.className = "fa-solid fa-sun text-amber-500";
+
+    const exposureLabel = document.createElement("span");
+    exposureLabel.textContent = "Exposition :";
+
+    const exposureValue = document.createElement("span");
+    exposureValue.textContent = plant.exposure;
+    exposureValue.className = "font-semibold text-gray-700";
+
+    exposure.append(sunIcon, exposureLabel, exposureValue);
+    info.appendChild(exposure);
+
+    const details = document.createElement("div");
+    details.className =
+      "mt-4 flex items-center justify-between border-t border-gray-100 pt-4";
+
+    const quantityBox = document.createElement("div");
+
+    const quantityLabel = document.createElement("p");
+    quantityLabel.textContent = "Quantité disponible";
+    quantityLabel.className = "text-xs text-gray-400";
+
+    const quantityValue = document.createElement("p");
+    quantityValue.textContent = `${plant.quantity} unités`;
+    quantityValue.className = "mt-1 text-lg font-bold text-gray-800";
+
+    quantityBox.append(quantityLabel, quantityValue);
+
+    const priceBox = document.createElement("div");
+    priceBox.className = "text-right";
+
+    const priceLabel = document.createElement("p");
+    priceLabel.textContent = "Prix unitaire";
+    priceLabel.className = "text-xs text-gray-400";
+
+    const priceValue = document.createElement("p");
+    priceValue.textContent = `${plant.price} DH`;
+    priceValue.className = "mt-1 text-lg font-extrabold text-[#40961b]";
+
+    priceBox.append(priceLabel, priceValue);
+    details.append(quantityBox, priceBox);
+
+    info.appendChild(details);
+
+    const actions = document.createElement("div");
+    actions.className = "mt-5 flex gap-2";
+
+    const detailsButton = document.createElement("button");
+    detailsButton.type = "button";
+    detailsButton.className =
+      "flex cursor-pointer flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-600 transition hover:border-[#40961b] hover:bg-green-50 hover:text-[#40961b]";
+
+    const eyeIcon = document.createElement("i");
+    eyeIcon.className = "fa-solid fa-eye";
+    detailsButton.append(eyeIcon, document.createTextNode("Détails"));
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className =
+      "flex h-10 w-11 cursor-pointer items-center justify-center rounded-xl bg-green-50 text-[#40961b] transition hover:bg-[#40961b] hover:text-white";
+
+    const editIcon = document.createElement("i");
+    editIcon.className = "fa-solid fa-pen";
+    editButton.appendChild(editIcon);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className =
+      "flex h-10 w-11 cursor-pointer items-center justify-center rounded-xl bg-red-50 text-red-500 transition hover:bg-red-500 hover:text-white";
+
+    const deleteIcon = document.createElement("i");
+    deleteIcon.className = "fa-solid fa-trash";
+    deleteButton.appendChild(deleteIcon);
+
+    actions.append(detailsButton, editButton, deleteButton);
+    info.appendChild(actions);
+
+    card.appendChild(info);
+    parent.appendChild(card);
+  });
+}
