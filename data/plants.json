@@ -1,0 +1,153 @@
+
+[
+  {
+    "id": 1,
+    "name": "Monstera Deliciosa",
+    "scientificName": "Monstera deliciosa",
+    "category": "Plante d'intérieur",
+    "exposure": "Lumière indirecte",
+    "quantity": 12,
+    "price": 180,
+    "image": "https://images.unsplash.com/photo-1614594975525-e45190c55d0b"
+  },
+  {
+    "id": 2,
+    "name": "Ficus Elastica",
+    "scientificName": "Ficus elastica",
+    "category": "Plante d'intérieur",
+    "exposure": "Lumière indirecte",
+    "quantity": 4,
+    "price": 150,
+    "image": "https://images.unsplash.com/photo-1509423350716-97f9360b4e09"
+  },
+  {
+    "id": 3,
+    "name": "Lavande",
+    "scientificName": "Lavandula angustifolia",
+    "category": "Plante aromatique",
+    "exposure": "Plein soleil",
+    "quantity": 25,
+    "price": 45,
+    "image": "https://images.unsplash.com/photo-1499002238440-d264edd596ec"
+  },
+  {
+    "id": 4,
+    "name": "Romarin",
+    "scientificName": "Salvia rosmarinus",
+    "category": "Plante aromatique",
+    "exposure": "Plein soleil",
+    "quantity": 3,
+    "price": 35,
+    "image": "https://images.unsplash.com/photo-1515586000433-45406d8e6662"
+  },
+  {
+    "id": 5,
+    "name": "Menthe",
+    "scientificName": "Mentha spicata",
+    "category": "Plante aromatique",
+    "exposure": "Mi-ombre",
+    "quantity": 30,
+    "price": 20,
+    "image": "https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1"
+  },
+  {
+    "id": 6,
+    "name": "Citronnier",
+    "scientificName": "Citrus limon",
+    "category": "Arbre fruitier",
+    "exposure": "Plein soleil",
+    "quantity": 8,
+    "price": 250,
+    "image": "https://images.unsplash.com/photo-1590502593747-42a996133562"
+  },
+  {
+    "id": 7,
+    "name": "Olivier",
+    "scientificName": "Olea europaea",
+    "category": "Arbre fruitier",
+    "exposure": "Plein soleil",
+    "quantity": 15,
+    "price": 300,
+    "image": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8"
+  },
+  {
+    "id": 8,
+    "name": "Oranger",
+    "scientificName": "Citrus sinensis",
+    "category": "Arbre fruitier",
+    "exposure": "Plein soleil",
+    "quantity": 5,
+    "price": 220,
+    "image": "https://images.unsplash.com/photo-1547514701-42782101795e"
+  },
+  {
+    "id": 9,
+    "name": "Aloe Vera",
+    "scientificName": "Aloe barbadensis miller",
+    "category": "Succulente",
+    "exposure": "Lumière vive",
+    "quantity": 20,
+    "price": 55,
+    "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6"
+  },
+  {
+    "id": 10,
+    "name": "Echeveria",
+    "scientificName": "Echeveria elegans",
+    "category": "Succulente",
+    "exposure": "Plein soleil",
+    "quantity": 2,
+    "price": 40,
+    "image": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a"
+  },
+  {
+    "id": 11,
+    "name": "Cactus",
+    "scientificName": "Cactaceae",
+    "category": "Succulente",
+    "exposure": "Plein soleil",
+    "quantity": 18,
+    "price": 65,
+    "image": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a"
+  },
+  {
+    "id": 12,
+    "name": "Bougainvillier",
+    "scientificName": "Bougainvillea spectabilis",
+    "category": "Plante ornementale",
+    "exposure": "Plein soleil",
+    "quantity": 10,
+    "price": 120,
+    "image": "https://images.unsplash.com/photo-1497250681960-ef046c08a56e"
+  },
+  {
+    "id": 13,
+    "name": "Hibiscus",
+    "scientificName": "Hibiscus rosa-sinensis",
+    "category": "Plante ornementale",
+    "exposure": "Plein soleil",
+    "quantity": 6,
+    "price": 90,
+    "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946"
+  },
+  {
+    "id": 14,
+    "name": "Orchidée",
+    "scientificName": "Phalaenopsis",
+    "category": "Plante d'intérieur",
+    "exposure": "Lumière indirecte",
+    "quantity": 0,
+    "price": 160,
+    "image": "https://images.unsplash.com/photo-1566907225472-514a1c9c4e3d"
+  },
+  {
+    "id": 15,
+    "name": "Jasmin",
+    "scientificName": "Jasminum officinale",
+    "category": "Plante ornementale",
+    "exposure": "Mi-ombre",
+    "quantity": 14,
+    "price": 75,
+    "image": "https://images.unsplash.com/photo-1499002238440-d264edd596ec"
+  }
+]
