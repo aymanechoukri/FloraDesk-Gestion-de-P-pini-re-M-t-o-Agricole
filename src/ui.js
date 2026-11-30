@@ -1,9 +1,8 @@
-import { fetchData } from "./plants.js";
 
-const plants = await fetchData();
 
-export function renderPlants() {
+export function renderPlants(plants) {
   const parent = document.querySelector("#plantes");
+  parent.innerHTML = "";
   plants.forEach((plant) => {
     const card = document.createElement("article");
     card.className =

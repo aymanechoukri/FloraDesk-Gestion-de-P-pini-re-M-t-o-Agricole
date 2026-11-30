@@ -13,3 +13,35 @@ export async function  fetchData() {
         console.log(err);
     }
 }
+
+export function recherchAndFilterAndTriee(plants, search, category, triee) {
+    const resultSearchFilter =  plants.filter(plant => {
+        const searchName = plant.name.toLowerCase().includes(search.toLowerCase());
+        const filterCategory = category === "" || plant.category === category;
+        return searchName && filterCategory;
+    })
+
+    const sortAToZ = [...resultSearchFilter].sort((a, b) => a.name.localeCompare(b.name));
+    const sortZToA = [...resultSearchFilter].sort((a, b) => b.name.localeCompare(a.name));
+    const sortPrixC = [...resultSearchFilter].sort((a, b) => a.price - b.price);
+    const sortPrixD = [...resultSearchFilter].sort((a, b) => b.price - a.price);
+    const sortQuntitiC = [...resultSearchFilter].sort((a, b) => a.quantity - b.quantity);
+    const sortQuntitiD = [...resultSearchFilter].sort((a, b) => b.quantity - a.quantity);
+
+    if (triee === "name-asc") {
+        return sortAToZ
+    } else if (triee === "name-desc") {
+        return sortZToA
+    } else if (triee === "price-asc") {
+        return sortPrixC;
+    } else if (triee === "price-desc") {
+        return sortPrixD;
+    } else if (triee === "quantity-asc") {
+        return sortQuntitiC;
+    } else if (triee === "quantity-desc") {
+        return sortQuntitiD;
+    } else {
+        return resultSearchFilter;
+    }
+
+}

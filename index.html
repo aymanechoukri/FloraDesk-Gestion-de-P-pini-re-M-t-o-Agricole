@@ -50,9 +50,7 @@
       >
         Tableau de bord
       </h2>
-      <p class="font-bold flex items-center gap-2">
-        Bienvenue sur FloraDesk
-      </p>
+      <p class="font-bold flex items-center gap-2">Bienvenue sur FloraDesk</p>
 
       <div class="h-[6vh]"></div>
 
@@ -270,16 +268,13 @@
             class="fa-solid fa-filter pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
           ></i>
 
-          <select
-            name="categorier"
-            id="categorier"
-            class="w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-10 text-sm text-gray-600 outline-none transition-all duration-300 focus:border-[#40961b] focus:bg-white focus:ring-4 focus:ring-green-100"
-          >
+          <select name="categorier" id="categorier" class="w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-10 text-sm text-gray-600 outline-none transition-all duration-300 focus:border-[#40961b] focus:bg-white focus:ring-4 focus:ring-green-100">
             <option value="">Toutes les catégories</option>
-            <option value="arbre">Arbres</option>
-            <option value="fleur">Fleurs</option>
-            <option value="plante">Plantes</option>
-            <option value="arbuste">Arbustes</option>
+            <option value="Plante d'intérieur">Plantes d'intérieur</option>
+            <option value="Plante aromatique">Plantes aromatiques</option>
+            <option value="Arbre fruitier">Arbres fruitiers</option>
+            <option value="Succulente">Succulentes</option>
+            <option value="Plante ornementale">Plantes ornementales</option>
           </select>
 
           <i
@@ -312,7 +307,10 @@
         </div>
       </article>
 
-      <section id="plantes" class="grid grid-cols-4 gap-3 max-xl:grid-cols-1"></section>
+      <section
+        id="plantes"
+        class="grid grid-cols-4 gap-3 max-xl:grid-cols-1"
+      ></section>
     </section>
   </body>
 </html>
