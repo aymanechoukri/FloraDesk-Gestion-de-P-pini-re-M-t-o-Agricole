@@ -1,5 +1,5 @@
 import { recherchAndFilterAndTriee } from "./plants.js";
-import { renderPlants } from "./ui.js";
+import { closeModal, openModal, renderPlants } from "./ui.js";
 import { fetchData } from "./plants.js";
 
 const plants = await fetchData();
@@ -7,6 +7,10 @@ const plants = await fetchData();
 const searchPlant = document.querySelector("#search-plan");
 const categorier = document.querySelector("#categorier");
 const trier = document.querySelector("#trier");
+
+const modale = document.querySelector("#modale");
+const close = document.querySelectorAll(".close-modal");
+const opne = document.querySelector("#opne-modal");
 
 function getValue() {
   let valueSearchPlant = "";
@@ -41,5 +45,18 @@ function getValue() {
   });
 }
 
+function controleModal() {
+    opne.addEventListener("click", () => {
+        openModal(modale);
+    });
+
+    close.forEach(btn => {
+        btn.addEventListener("click", () => {
+            closeModal(modale)
+        })
+    })
+}
+
 getValue();
-renderPlants(plants)
+renderPlants(plants);
+controleModal()

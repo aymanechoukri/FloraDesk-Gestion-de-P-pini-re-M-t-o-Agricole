@@ -1,5 +1,3 @@
-
-
 export function renderPlants(plants) {
   const parent = document.querySelector("#plantes");
   parent.innerHTML = "";
@@ -133,4 +131,14 @@ export function renderPlants(plants) {
     card.appendChild(info);
     parent.appendChild(card);
   });
+}
+
+export function openModal(modal) {
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+}
+
+export function closeModal(modal) {
+    modal.classList.add("hidden")
+    document.body.style.overflow = "auto";
 }

@@ -6,3 +6,19 @@
     font-family: 'Plus Jakarta Sans', sans-serif;
     scroll-behavior: smooth;
 }
+
+.animation-modal {
+    animation: open 0.3s linear forwards;
+}
+
+@keyframes open {
+    from {
+        scale: 0.5;
+        opacity: 0;
+    }
+
+    to {
+        scale: 1;
+        opacity: 1;
+    }
+}
