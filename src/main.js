@@ -1,6 +1,7 @@
-import { recherchAndFilterAndTriee } from "./plants.js";
+import { AddPlants, recherchAndFilterAndTriee } from "./plants.js";
 import { closeModal, openModal, renderPlants } from "./ui.js";
 import { fetchData } from "./plants.js";
+import { saveLocalStorage } from "./storage.js";
 
 const plants = await fetchData();
 
@@ -11,6 +12,15 @@ const trier = document.querySelector("#trier");
 const modale = document.querySelector("#modale");
 const close = document.querySelectorAll(".close-modal");
 const opne = document.querySelector("#opne-modal");
+
+const name = document.querySelector("#plant-name");
+const scientificName = document.querySelector("#scientific-name");
+const plantCategory = document.querySelector("#plant-category");
+const plantExposure = document.querySelector("#plant-exposure");
+const plantQuantity = document.querySelector("#plant-quantity");
+const plantPrice = document.querySelector("#plant-price");
+const plantForm = document.querySelector("#plant-form");
+
 
 function getValue() {
   let valueSearchPlant = "";
@@ -57,6 +67,25 @@ function controleModal() {
     })
 }
 
+
+function pushPlantInArray() {
+
+    plantForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const newPlant = AddPlants(name, scientificName, plantPrice, plantCategory, plantExposure, plantQuantity);
+    console.log(newPlant);
+    plants.push(newPlant);
+    saveLocalStorage(plants);
+    renderPlants(plants);
+    modale.classList.add("hidden");
+    document.body.style.overflow = "auto";
+    plantForm.reset();
+})
+}
+
+
 getValue();
 renderPlants(plants);
 controleModal()
+pushPlantInArray()

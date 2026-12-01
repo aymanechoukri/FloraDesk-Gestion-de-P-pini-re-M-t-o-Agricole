@@ -1,13 +1,20 @@
+import { getLocalStorage, saveLocalStorage } from "./storage.js";
+
 const DATA_PLANTS = "./data/plants.json";
 
 export async function  fetchData() {
     try {
+        const savePlants = getLocalStorage()
+        if (savePlants.length > 0) {
+            return savePlants;
+        }
         const res = await fetch(DATA_PLANTS);
         if (!res.ok) {
             throw new Error("Type Error", res.status);
         }
 
         const plants = await res.json();
+        saveLocalStorage(plants);
         return plants;
     } catch (err) {
         console.log(err);
@@ -43,5 +50,19 @@ export function recherchAndFilterAndTriee(plants, search, category, triee) {
     } else {
         return resultSearchFilter;
     }
+
+}
+
+export function AddPlants(name, spcielName, prix, category, exosition, quantity) {
+    return {
+        id: Date.now(),
+        name: name.value.trim(),
+        scientificName: spcielName.value.trim(),
+        price: Number(prix.value),
+        category: category.value,
+        exposure: exosition.value,
+        quantity: Number(quantity.value),
+        image: ""
+    };
 
 }
