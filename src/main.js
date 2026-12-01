@@ -1,4 +1,4 @@
-import { AddPlants, recherchAndFilterAndTriee } from "./plants.js";
+import { AddPlants, deletedPlant, recherchAndFilterAndTriee } from "./plants.js";
 import { closeModal, openModal, renderPlants } from "./ui.js";
 import { fetchData } from "./plants.js";
 import { saveLocalStorage } from "./storage.js";
@@ -20,6 +20,8 @@ const plantExposure = document.querySelector("#plant-exposure");
 const plantQuantity = document.querySelector("#plant-quantity");
 const plantPrice = document.querySelector("#plant-price");
 const plantForm = document.querySelector("#plant-form");
+
+const container = document.querySelector("#plantes");
 
 
 function getValue() {
@@ -84,8 +86,21 @@ function pushPlantInArray() {
 })
 }
 
+function onClickDeleted() {
+    container.addEventListener("click", (e) => {
+        const btnDelete = e.target.closest("[data-deleted]");
+        if(!btnDelete) return;
+
+        const id = Number(btnDelete.dataset.deleted);
+        deletedPlant(plants, id);
+        saveLocalStorage(plants);
+        renderPlants(plants)
+    })
+}
+
 
 getValue();
 renderPlants(plants);
 controleModal()
 pushPlantInArray()
+onClickDeleted()

@@ -66,3 +66,8 @@ export function AddPlants(name, spcielName, prix, category, exosition, quantity)
     };
 
 }
+
+export function deletedPlant(plants, id) {
+    const findPlant = plants.findIndex(plant => plant.id === id);
+    plants.splice(findPlant, 1);
+}

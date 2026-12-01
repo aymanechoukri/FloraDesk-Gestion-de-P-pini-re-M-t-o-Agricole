@@ -118,6 +118,7 @@ export function renderPlants(plants) {
 
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
+    deleteButton.dataset.deleted = plant.id;
     deleteButton.className =
       "flex h-10 w-11 cursor-pointer items-center justify-center rounded-xl bg-red-50 text-red-500 transition hover:bg-red-500 hover:text-white";
 
