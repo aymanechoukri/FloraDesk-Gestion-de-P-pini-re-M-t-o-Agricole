@@ -4,6 +4,8 @@ import { fetchData } from "./plants.js";
 import { saveLocalStorage } from "./storage.js";
 
 const plants = await fetchData();
+let idPlant = null;
+let findPlan = null;
 
 const searchPlant = document.querySelector("#search-plan");
 const categorier = document.querySelector("#categorier");
@@ -22,6 +24,15 @@ const plantPrice = document.querySelector("#plant-price");
 const plantForm = document.querySelector("#plant-form");
 
 const container = document.querySelector("#plantes");
+
+const modale2 = document.querySelector("#modale2");
+const plantNameUpdate = document.querySelector("#plant-name-update");
+const scientificNameUpdate = document.querySelector("#scientific-name-update");
+const plantCategoryUpdate = document.querySelector("#plant-category-update");
+const plantExposureUpdate = document.querySelector("#plant-exposure-update");
+const plantQuantityUpdate = document.querySelector("#plant-quantity-update");
+const plantPriceUpdate = document.querySelector("#plant-price-update");
+const plantFormUpdate = document.querySelector("#plant-form-update");
 
 
 function getValue() {
@@ -64,8 +75,24 @@ function controleModal() {
 
     close.forEach(btn => {
         btn.addEventListener("click", () => {
-            closeModal(modale)
+            closeModal(modale && modale2)
         })
+    })
+
+    container.addEventListener("click", (e) => {
+        const btnUpdate = e.target.closest("[data-update]");
+        if(!btnUpdate) return;
+        openModal(modale2);
+
+        idPlant = Number(btnUpdate.dataset.update);
+        findPlan = plants.find(plant => plant.id === idPlant);
+
+        plantNameUpdate.value = findPlan.name
+        scientificNameUpdate.value = findPlan.scientificName
+        plantPriceUpdate.value = findPlan.price
+        plantCategoryUpdate.value = findPlan.category
+        plantExposureUpdate.value = findPlan.exposure
+        plantQuantityUpdate.value = findPlan.quantity
     })
 }
 
@@ -91,10 +118,29 @@ function onClickDeleted() {
         const btnDelete = e.target.closest("[data-deleted]");
         if(!btnDelete) return;
 
-        const id = Number(btnDelete.dataset.deleted);
-        deletedPlant(plants, id);
+        idPlant = Number(btnDelete.dataset.deleted);
+        deletedPlant(plants, idPlant);
         saveLocalStorage(plants);
         renderPlants(plants)
+    })
+}
+
+function onclickUpdate() {
+    plantFormUpdate.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        findPlan.name = plantNameUpdate.value.trim();
+        findPlan.scientificName = scientificNameUpdate.value.trim();
+        findPlan.price =  Number(plantPriceUpdate.value);
+        findPlan.category = plantCategoryUpdate.value;
+        findPlan.exosition = plantExposureUpdate.value;
+        findPlan.quantity = Number(plantQuantityUpdate.value);
+
+        saveLocalStorage(plants);
+        renderPlants(plants);
+
+        modale2.classList.add("hidden");
+        plantFormUpdate.reset();
     })
 }
 
@@ -104,3 +150,4 @@ renderPlants(plants);
 controleModal()
 pushPlantInArray()
 onClickDeleted()
+onclickUpdate()

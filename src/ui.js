@@ -109,6 +109,7 @@ export function renderPlants(plants) {
 
     const editButton = document.createElement("button");
     editButton.type = "button";
+    editButton.dataset.update = plant.id;
     editButton.className =
       "flex h-10 w-11 cursor-pointer items-center justify-center rounded-xl bg-green-50 text-[#40961b] transition hover:bg-[#40961b] hover:text-white";
 
