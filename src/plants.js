@@ -16,7 +16,8 @@ export async function  fetchData() {
         saveLocalStorage(plants);
         return plants;
     } catch (err) {
-        console.log(err);
+        console.error(err);
+        return [];
     }
 }
 
@@ -68,5 +69,6 @@ export function AddPlants(name, spcielName, prix, category, exosition, quantity)
 
 export function deletedPlant(plants, id) {
     const findPlant = plants.findIndex(plant => plant.id === id);
+    if (findPlant === -1) return;
     plants.splice(findPlant, 1);
 }
