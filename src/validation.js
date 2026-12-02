@@ -1,6 +1,7 @@
 export function validationForm(name, spcielName, prix, category, exosition, quantity, errors) {
     const regexName = /^[\p{L}\s'-]{2,50}$/u;
     const regexPrice = /^\d+(\.\d{1,2})?$/;
+    const regexQuantity = /^\d+$/;
     let isValid = true;
 
     if(!regexName.test(name.value.trim())) {
@@ -15,7 +16,7 @@ export function validationForm(name, spcielName, prix, category, exosition, quan
         isValid = false
         errors[2] = "incorrect price";
     }
-    if(quantity.value === "") {
+    if(!regexQuantity.test(quantity.value.trim())) {
         isValid = false
         errors[3] = "quantity incorrect";
     }
