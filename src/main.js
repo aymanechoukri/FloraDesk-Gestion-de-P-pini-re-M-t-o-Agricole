@@ -1,7 +1,12 @@
-import { AddPlants, deletedPlant, recherchAndFilterAndTriee } from "./plants.js";
+import {
+  AddPlants,
+  deletedPlant,
+  recherchAndFilterAndTriee,
+} from "./plants.js";
 import { closeModal, openModal, renderPlants } from "./ui.js";
 import { fetchData } from "./plants.js";
 import { saveLocalStorage } from "./storage.js";
+import { validationForm } from "./validation.js";
 
 const plants = await fetchData();
 let idPlant = null;
@@ -34,6 +39,20 @@ const plantQuantityUpdate = document.querySelector("#plant-quantity-update");
 const plantPriceUpdate = document.querySelector("#plant-price-update");
 const plantFormUpdate = document.querySelector("#plant-form-update");
 
+const errorPrice = document.querySelector("#error-price");
+const erorrQuantity = document.querySelector("#erorr-quantity");
+const erorrExposure = document.querySelector("#erorr-exposure");
+const erorrCategory = document.querySelector("#erorr-category");
+const erorrName2 = document.querySelector("#erorr-name2");
+const erorrName = document.querySelector("#erorr-name");
+
+const errorPriceUpdate = document.querySelector("#erorr-update-price");
+const erorrQuantityUpdate = document.querySelector("#erorr-update-quantity");
+const erorrExposureUpdate = document.querySelector("#erorr-update-exposure");
+const erorrCategoryUpdate = document.querySelector("#erorr-update-category");
+const erorrName2Update = document.querySelector("#erorr-update-scientific");
+const erorrNameUpdate = document.querySelector("#erorr-name-update");
+const errors = [];
 
 function getValue() {
   let valueSearchPlant = "";
@@ -58,7 +77,7 @@ function getValue() {
   categorier.addEventListener("change", (e) => {
     valueCategory = e.target.value;
     const result = updateValue();
-    renderPlants(result)
+    renderPlants(result);
   });
 
   trier.addEventListener("change", (e) => {
@@ -69,85 +88,174 @@ function getValue() {
 }
 
 function controleModal() {
-    opne.addEventListener("click", () => {
-        openModal(modale);
+  opne.addEventListener("click", () => {
+    openModal(modale);
+  });
+
+  close.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeModal(modale);
+      closeModal(modale2);
     });
+  });
 
-    close.forEach(btn => {
-        btn.addEventListener("click", () => {
-            closeModal(modale && modale2)
-        })
-    })
+  container.addEventListener("click", (e) => {
+    const btnUpdate = e.target.closest("[data-update]");
+    if (!btnUpdate) return;
+    openModal(modale2);
 
-    container.addEventListener("click", (e) => {
-        const btnUpdate = e.target.closest("[data-update]");
-        if(!btnUpdate) return;
-        openModal(modale2);
+    idPlant = Number(btnUpdate.dataset.update);
+    findPlan = plants.find((plant) => plant.id === idPlant);
 
-        idPlant = Number(btnUpdate.dataset.update);
-        findPlan = plants.find(plant => plant.id === idPlant);
-
-        plantNameUpdate.value = findPlan.name
-        scientificNameUpdate.value = findPlan.scientificName
-        plantPriceUpdate.value = findPlan.price
-        plantCategoryUpdate.value = findPlan.category
-        plantExposureUpdate.value = findPlan.exposure
-        plantQuantityUpdate.value = findPlan.quantity
-    })
+    plantNameUpdate.value = findPlan.name;
+    scientificNameUpdate.value = findPlan.scientificName;
+    plantPriceUpdate.value = findPlan.price;
+    plantCategoryUpdate.value = findPlan.category;
+    plantExposureUpdate.value = findPlan.exposure;
+    plantQuantityUpdate.value = findPlan.quantity;
+  });
 }
 
-
 function pushPlantInArray() {
+  name.addEventListener("input", () => {
+    erorrName.textContent = "";
+  });
 
-    plantForm.addEventListener("submit", (e) => {
+  scientificName.addEventListener("input", () => {
+    erorrName2.textContent = "";
+  });
+
+  plantCategory.addEventListener("change", () => {
+    erorrCategory.textContent = "";
+  });
+
+  plantExposure.addEventListener("change", () => {
+    erorrExposure.textContent = "";
+  });
+
+  plantPrice.addEventListener("input", () => {
+    errorPrice.textContent = "";
+  });
+  plantQuantity.addEventListener("input", () => {
+    erorrQuantity.textContent = "";
+  });
+
+  plantForm.addEventListener("submit", (e) => {
     e.preventDefault();
+    errors.fill("");
 
-    const newPlant = AddPlants(name, scientificName, plantPrice, plantCategory, plantExposure, plantQuantity);
-    console.log(newPlant);
+    const isValid = validationForm(
+      name,
+      scientificName,
+      plantPrice,
+      plantCategory,
+      plantExposure,
+      plantQuantity,
+      errors,
+    );
+    erorrName.textContent = errors[0] || "";
+    erorrName2.textContent = errors[1] || "";
+    errorPrice.textContent = errors[2] || "";
+    erorrQuantity.textContent = errors[3] || "";
+    erorrCategory.textContent = errors[4] || "";
+    erorrExposure.textContent = errors[5] || "";
+    if (!isValid) {
+      return;
+    }
+
+    const newPlant = AddPlants(
+      name,
+      scientificName,
+      plantPrice,
+      plantCategory,
+      plantExposure,
+      plantQuantity,
+    );
     plants.push(newPlant);
     saveLocalStorage(plants);
     renderPlants(plants);
     modale.classList.add("hidden");
     document.body.style.overflow = "auto";
     plantForm.reset();
-})
+  });
 }
 
 function onClickDeleted() {
-    container.addEventListener("click", (e) => {
-        const btnDelete = e.target.closest("[data-deleted]");
-        if(!btnDelete) return;
+  container.addEventListener("click", (e) => {
+    const btnDelete = e.target.closest("[data-deleted]");
+    if (!btnDelete) return;
 
-        idPlant = Number(btnDelete.dataset.deleted);
-        deletedPlant(plants, idPlant);
-        saveLocalStorage(plants);
-        renderPlants(plants)
-    })
+    idPlant = Number(btnDelete.dataset.deleted);
+    deletedPlant(plants, idPlant);
+    saveLocalStorage(plants);
+    renderPlants(plants);
+  });
 }
 
 function onclickUpdate() {
-    plantFormUpdate.addEventListener("submit", (e) => {
-        e.preventDefault();
+  plantNameUpdate.addEventListener("input", () => {
+    erorrNameUpdate.textContent = "";
+  });
 
-        findPlan.name = plantNameUpdate.value.trim();
-        findPlan.scientificName = scientificNameUpdate.value.trim();
-        findPlan.price =  Number(plantPriceUpdate.value);
-        findPlan.category = plantCategoryUpdate.value;
-        findPlan.exosition = plantExposureUpdate.value;
-        findPlan.quantity = Number(plantQuantityUpdate.value);
+  scientificNameUpdate.addEventListener("input", () => {
+    erorrName2Update.textContent = "";
+  });
 
-        saveLocalStorage(plants);
-        renderPlants(plants);
+  plantCategoryUpdate.addEventListener("change", () => {
+    erorrCategoryUpdate.textContent = "";
+  });
 
-        modale2.classList.add("hidden");
-        plantFormUpdate.reset();
-    })
+  plantExposureUpdate.addEventListener("change", () => {
+    erorrExposureUpdate.textContent = "";
+  });
+
+  plantPriceUpdate.addEventListener("input", () => {
+    errorPriceUpdate.textContent = "";
+  });
+  plantQuantityUpdate.addEventListener("input", () => {
+    erorrQuantityUpdate.textContent = "";
+  });
+  plantFormUpdate.addEventListener("submit", (e) => {
+    e.preventDefault();
+    errors.fill();
+
+    const isValid = validationForm(
+      plantNameUpdate,
+      scientificNameUpdate,
+      plantPriceUpdate,
+      plantCategoryUpdate,
+      plantExposureUpdate,
+      plantQuantityUpdate,
+      errors,
+    );
+    erorrNameUpdate.textContent = errors[0] || "";
+    erorrName2Update.textContent = errors[1] || "";
+    errorPriceUpdate.textContent = errors[2] || "";
+    erorrQuantityUpdate.textContent = errors[3] || "";
+    erorrCategoryUpdate.textContent = errors[4] || "";
+    erorrExposureUpdate.textContent = errors[5] || "";
+    if (!isValid) return;
+    console.log(isValid);
+
+    findPlan.name = plantNameUpdate.value.trim();
+    findPlan.scientificName = scientificNameUpdate.value.trim();
+    findPlan.price = Number(plantPriceUpdate.value);
+    findPlan.category = plantCategoryUpdate.value;
+    findPlan.exosition = plantExposureUpdate.value;
+    findPlan.quantity = Number(plantQuantityUpdate.value);
+
+    saveLocalStorage(plants);
+    renderPlants(plants);
+
+    modale2.classList.add("hidden");
+    document.body.style.overflow = "auto"
+    plantFormUpdate.reset();
+  });
 }
-
 
 getValue();
 renderPlants(plants);
-controleModal()
-pushPlantInArray()
-onClickDeleted()
-onclickUpdate()
+controleModal();
+pushPlantInArray();
+onClickDeleted();
+onclickUpdate();

@@ -1,5 +1,4 @@
 import { getLocalStorage, saveLocalStorage } from "./storage.js";
-
 const DATA_PLANTS = "./data/plants.json";
 
 export async function  fetchData() {
