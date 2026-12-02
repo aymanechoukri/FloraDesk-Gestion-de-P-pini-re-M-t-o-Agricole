@@ -72,3 +72,17 @@ export function deletedPlant(plants, id) {
     if (findPlant === -1) return;
     plants.splice(findPlant, 1);
 }
+
+export function References(plants) {
+    const filterPlants = plants.filter(plant => plant.quantity > 0);
+    return filterPlants.length;
+}
+
+
+export function Stock(plants) {
+    return plants.reduce((acc ,plant) => acc + plant.quantity, 0);
+}
+
+export function TotalePrice(plants) {
+    return plants.reduce((acc, plant) => acc + (plant.price * plant.quantity), 0)
+} 

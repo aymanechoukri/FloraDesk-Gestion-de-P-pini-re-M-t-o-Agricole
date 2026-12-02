@@ -2,6 +2,9 @@ import {
   AddPlants,
   deletedPlant,
   recherchAndFilterAndTriee,
+  References,
+  Stock,
+  TotalePrice,
 } from "./plants.js";
 import { closeModal, openModal, renderPlants } from "./ui.js";
 import { fetchData } from "./plants.js";
@@ -53,6 +56,10 @@ const erorrCategoryUpdate = document.querySelector("#erorr-update-category");
 const erorrName2Update = document.querySelector("#erorr-update-scientific");
 const erorrNameUpdate = document.querySelector("#erorr-name-update");
 const errors = [];
+
+const references = document.querySelector("#references");
+const stock = document.querySelector("#stock");
+const totalPrice = document.querySelector("#totale-price");
 
 function getValue() {
   let valueSearchPlant = "";
@@ -113,6 +120,8 @@ function controleModal() {
     plantCategoryUpdate.value = findPlan.category;
     plantExposureUpdate.value = findPlan.exposure;
     plantQuantityUpdate.value = findPlan.quantity;
+
+    statistique()
   });
 }
 
@@ -177,6 +186,7 @@ function pushPlantInArray() {
     modale.classList.add("hidden");
     document.body.style.overflow = "auto";
     plantForm.reset();
+    statistique();
   });
 }
 
@@ -189,6 +199,7 @@ function onClickDeleted() {
     deletedPlant(plants, idPlant);
     saveLocalStorage(plants);
     renderPlants(plants);
+    statistique()
   });
 }
 
@@ -253,9 +264,16 @@ function onclickUpdate() {
   });
 }
 
+function statistique() {
+   references.textContent = References(plants);
+   stock.textContent = Stock(plants);
+   totalPrice.textContent = TotalePrice(plants) + " DH";
+}
+
 getValue();
 renderPlants(plants);
 controleModal();
 pushPlantInArray();
 onClickDeleted();
 onclickUpdate();
+statistique();
