@@ -1,6 +1,26 @@
 export function renderPlants(plants) {
   const parent = document.querySelector("#plantes");
   parent.innerHTML = "";
+
+  if (plants.length === 0) {
+    parent.innerHTML = `
+        <div class="col-span-full flex flex-col items-center justify-center py-16 px-6 text-center">
+            <div class="w-20 h-20 flex items-center justify-center rounded-full bg-green-50 mb-5">
+                <i class="fa-solid fa-leaf text-4xl text-green-600"></i>
+            </div>
+
+            <h3 class="text-xl font-bold text-gray-800 mb-2">
+                Aucune plante trouvée
+            </h3>
+
+            <p class="text-gray-500 text-sm max-w-md">
+                Aucune plante ne correspond à ce nom.
+                Essayez avec un autre nom ou vérifiez votre recherche.
+            </p>
+        </div>
+    `;
+    return;
+  }
   plants.forEach((plant) => {
     const card = document.createElement("article");
     card.className =
@@ -136,11 +156,11 @@ export function renderPlants(plants) {
 }
 
 export function openModal(modal) {
-    modal.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
 }
 
 export function closeModal(modal) {
-    modal.classList.add("hidden")
-    document.body.style.overflow = "auto";
+  modal.classList.add("hidden");
+  document.body.style.overflow = "auto";
 }
