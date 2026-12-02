@@ -1,0 +1,33 @@
+export function validationForm(name, spcielName, prix, category, exosition, quantity, errors) {
+    const regexName = /^[\p{L}\s'-]{2,50}$/u;
+    const regexPrice = /^\d+(\.\d{1,2})?$/;
+    const regexQuantity = /^\d+$/;
+    let isValid = true;
+
+    if(!regexName.test(name.value.trim())) {
+        isValid = false;
+        errors[0] = "name incorrect";
+    } 
+    if(!regexName.test(spcielName.value.trim())) {
+        isValid = false
+        errors[1] = "scientific name incorrect";
+    }
+    if(!regexPrice.test(prix.value.trim())) {
+        isValid = false
+        errors[2] = "incorrect price";
+    }
+    if(!regexQuantity.test(quantity.value.trim())) {
+        isValid = false
+        errors[3] = "quantity incorrect";
+    }
+    if(category.value === "") {
+        isValid = false
+        errors[4] = "cotegory incorrect"
+    }
+    if(exosition.value === "") {
+        isValid = false;
+        errors[5] = "exosition incorrect"
+    }
+
+    return isValid;
+}

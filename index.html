@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module" src="./src/main.js" defer></script>
     <link rel="stylesheet" href="./css/styles.css" />
     <link
       rel="stylesheet"
@@ -43,16 +44,328 @@
       </nav>
     </header>
 
+    <section
+      id="modale"
+      class="flex items-center justify-center w-full min-h-screen fixed z-[999] top-0 backdrop-blur-[3px] bg-black/30 hidden"
+    >
+      <form id="plant-form" class="w-2/5 animation-modal rounded-2xl bg-white p-8 shadow-xl">
+        <article class="mb-8 flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-extrabold text-gray-800">
+              Ajouter une plante
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+              Enregistrez une nouvelle plante dans votre catalogue
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="flex close-modal cursor-pointer h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-500 transition hover:bg-red-50 hover:text-red-500"
+          >
+            <i class="fa-solid fa-xmark text-xl"></i>
+          </button>
+        </article>
+
+        <div class="grid grid-cols-2 gap-5">
+          <div>
+            <label
+              for="plant-name"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Nom de la plante
+            </label>
+            <input
+              type="text"
+              id="plant-name"
+              name="name"
+              placeholder="Ex : Monstera"
+              class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            />
+            <span class="text-sm text-red-300" id="erorr-name"></span>
+          </div>
+
+          <div>
+            <label
+              for="scientific-name"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Nom scientifique
+            </label>
+            <input
+              type="text"
+              id="scientific-name"
+              name="scientificName"
+              placeholder="Ex : Monstera deliciosa"
+              class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            />
+            <span class="text-sm text-red-300" id="erorr-name2"></span>
+          </div>
+
+          <div>
+            <label
+              for="plant-category"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Catégorie
+            </label>
+            <select
+              id="plant-category"
+              name="category"
+              class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            >
+              <option value="">Sélectionner une catégorie</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Plante aromatique">Plante aromatique</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+            <span class="text-sm text-red-300" id="erorr-category"></span>
+          </div>
+
+          <div>
+            <label
+              for="plant-exposure"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Exposition
+            </label>
+            <select
+              id="plant-exposure"
+              name="exposure"
+              class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            >
+              <option value="">Sélectionner une exposition</option>
+              <option value="Plein soleil">Plein soleil</option>
+              <option value="Mi-ombre">Mi-ombre</option>
+              <option value="Ombre">Ombre</option>
+            </select>
+            <span class="text-sm text-red-300" id="erorr-exposure"></span>
+          </div>
+
+          <div>
+            <label
+              for="plant-quantity"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Quantité disponible
+            </label>
+            <input
+              type="number"
+              id="plant-quantity"
+              name="quantity"
+              min="0"
+              placeholder="Ex : 10"
+              class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            />
+            <span class="text-sm text-red-300" id="erorr-quantity"></span>
+          </div>
+
+          <div>
+            <label
+              for="plant-price"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Prix unitaire (DH)
+            </label>
+            <input
+              type="number"
+              id="plant-price"
+              name="price"
+              min="0"
+              step="0.01"
+              placeholder="Ex : 75"
+              class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            />
+            <span class="text-sm text-red-300" id="error-price"></span>
+          </div>
+        </div>
+
+        <div class="mt-8 flex gap-3">
+          <button
+            type="button"
+            class="flex-1 close-modal cursor-pointer rounded-xl border border-gray-200 py-3 font-bold text-gray-600 transition hover:bg-gray-50"
+          >
+            Annuler
+          </button>
+
+          <button
+            type="submit"
+            class="flex-1 cursor-pointer rounded-xl bg-[#40961b] py-3 font-bold text-white transition hover:bg-green-700"
+          >
+            <i class="fa-solid fa-plus mr-2"></i>
+            Ajouter la plante
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section
+      id="modale2"
+      class="flex items-center justify-center w-full min-h-screen fixed z-[999] top-0 backdrop-blur-[3px] bg-black/30 hidden"
+    >
+      <form id="plant-form-update" class="w-2/5 animation-modal rounded-2xl bg-white p-8 shadow-xl">
+        <article class="mb-8 flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-extrabold text-gray-800">
+              Modifia une plante
+            </h2>
+            <p class="mt-1 text-sm text-gray-500">
+              Enregistrez une nouvelle plante dans votre catalogue
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="flex close-modal cursor-pointer h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-gray-500 transition hover:bg-red-50 hover:text-red-500"
+          >
+            <i class="fa-solid fa-xmark text-xl"></i>
+          </button>
+        </article>
+
+        <div class="grid grid-cols-2 gap-5">
+          <div>
+            <label
+              for="plant-name-update"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Nom de la plante
+            </label>
+            <input
+              type="text"
+              id="plant-name-update"
+              name="name"
+              placeholder="Ex : Monstera"
+              class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            />
+            <span class="text-sm text-red-300" id="erorr-name-update"></span>
+          </div>
+
+          <div>
+            <label
+              for="scientific-name-update"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Nom scientifique
+            </label>
+            <input
+              type="text"
+              id="scientific-name-update"
+              name="scientificName"
+              placeholder="Ex : Monstera deliciosa"
+              class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            />
+            <span class="text-sm text-red-300" id="erorr-update-scientific"></span>
+          </div>
+
+          <div>
+            <label
+              for="plant-category-update"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Catégorie
+            </label>
+            <select
+              id="plant-category-update"
+              name="category"
+              class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            >
+              <option value="">Sélectionner une catégorie</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Plante aromatique">Plante aromatique</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+            <span class="text-sm text-red-300" id="erorr-update-category"></span>
+          </div>
+
+          <div>
+            <label
+              for="plant-exposure-update"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Exposition
+            </label>
+            <select
+              id="plant-exposure-update"
+              name="exposure"
+              class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            >
+              <option value="">Sélectionner une exposition</option>
+              <option value="Plein soleil">Plein soleil</option>
+              <option value="Mi-ombre">Mi-ombre</option>
+              <option value="Ombre">Ombre</option>
+            </select>
+            <span class="text-sm text-red-300" id="erorr-update-exposure"></span>
+          </div>
+
+          <div>
+            <label
+              for="plant-quantity-update"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Quantité disponible
+            </label>
+            <input
+              type="number"
+              id="plant-quantity-update"
+              name="quantity"
+              min="0"
+              placeholder="Ex : 10"
+              class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            />
+            <span class="text-sm text-red-300" id="erorr-update-quantity"></span>
+          </div>
+
+          <div>
+            <label
+              for="plant-price-update"
+              class="mb-2 block text-sm font-bold text-gray-700"
+            >
+              Prix unitaire (DH)
+            </label>
+            <input
+              type="number"
+              id="plant-price-update"
+              name="price"
+              min="0"
+              step="0.01"
+              placeholder="Ex : 75"
+              class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
+            />
+          </div>
+          <span class="text-sm text-red-300" id="erorr-update-price"></span>
+        </div>
+
+        <div class="mt-8 flex gap-3">
+          <button
+            type="button"
+            class="flex-1 close-modal cursor-pointer rounded-xl border border-gray-200 py-3 font-bold text-gray-600 transition hover:bg-gray-50"
+          >
+            Annuler
+          </button>
+
+          <button
+            type="submit"
+            class="flex-1 cursor-pointer rounded-xl bg-[#40961b] py-3 font-bold text-white transition hover:bg-green-700"
+          >
+            <i class="fa-solid fa-plus mr-2"></i>
+            Modifia la plante
+          </button>
+        </div>
+      </form>
+    </section>
+
+
     <section id="home" class="p-20">
       <h2
         class="text-4xl font-bold bg-linear-to-r from-[#88d404] to-[#ffffff] bg-clip-text text-transparent"
       >
         Tableau de bord
       </h2>
-      <p class="font-bold flex items-center gap-2">
-        Bienvenue sur FloraDesk
-        <i class="fa-solid fa-hand text-2xl text-[#88d404] animate-bounce"></i>
-      </p>
+      <p class="font-bold flex items-center gap-2">Bienvenue sur FloraDesk</p>
 
       <div class="h-[6vh]"></div>
 
@@ -70,6 +383,7 @@
             <div class="min-w-0">
               <h3 class="text-sm font-semibold text-gray-500">Références</h3>
               <p
+                id="references"
                 class="mt-1 text-3xl font-extrabold tracking-tight text-gray-900 tabular-nums"
               >
                 15
@@ -92,6 +406,7 @@
                 Quantité totale
               </h3>
               <p
+                id="stock"
                 class="mt-1 text-3xl font-extrabold tracking-tight text-gray-900 tabular-nums"
               >
                 172
@@ -114,6 +429,7 @@
                 Valeur du stock
               </h3>
               <p
+                id="totale-price"
                 class="mt-1 text-3xl font-extrabold tracking-tight text-gray-900 tabular-nums"
               >
                 17 330 DH
@@ -240,6 +556,7 @@
         </div>
 
         <button
+          id="opne-modal"
           type="button"
           class="inline-flex items-center cursor-pointer justify-center gap-2 rounded-xl bg-[#40961b] px-5 py-3 text-sm font-bold text-white shadow-md shadow-green-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#347b16] hover:shadow-lg active:scale-95"
         >
@@ -276,10 +593,11 @@
             class="w-full cursor-pointer appearance-none rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-10 text-sm text-gray-600 outline-none transition-all duration-300 focus:border-[#40961b] focus:bg-white focus:ring-4 focus:ring-green-100"
           >
             <option value="">Toutes les catégories</option>
-            <option value="arbre">Arbres</option>
-            <option value="fleur">Fleurs</option>
-            <option value="plante">Plantes</option>
-            <option value="arbuste">Arbustes</option>
+            <option value="Plante d'intérieur">Plantes d'intérieur</option>
+            <option value="Plante aromatique">Plantes aromatiques</option>
+            <option value="Arbre fruitier">Arbres fruitiers</option>
+            <option value="Succulente">Succulentes</option>
+            <option value="Plante ornementale">Plantes ornementales</option>
           </select>
 
           <i
@@ -312,299 +630,10 @@
         </div>
       </article>
 
-      <section id="plantes" class="grid grid-cols-4 gap-3 max-xl:grid-cols-1">
-        <article
-          class="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div class="relative h-52 overflow-hidden bg-green-50">
-            <img
-              src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1073&auto=format&fit=crop"
-              alt="Plante verte"
-              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-            />
-
-            <span
-              class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#40961b] shadow-sm"
-            >
-              Plante d'intérieur
-            </span>
-
-            <span
-              class="absolute right-4 top-4 rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700"
-            >
-              En stock
-            </span>
-          </div>
-
-          <div class="p-5">
-            <h3 class="text-lg font-extrabold text-gray-800">
-              Monstera Deliciosa
-            </h3>
-
-            <p class="mt-1 text-sm italic text-gray-400">Monstera deliciosa</p>
-
-            <div class="mt-4 flex items-center gap-2 text-sm text-gray-500">
-              <i class="fa-solid fa-sun text-amber-500"></i>
-              <span>Exposition :</span>
-              <span class="font-semibold text-gray-700">Mi-ombre</span>
-            </div>
-
-            <div
-              class="mt-4 flex items-center justify-between border-t border-gray-100 pt-4"
-            >
-              <div>
-                <p class="text-xs text-gray-400">Quantité disponible</p>
-                <p class="mt-1 text-lg font-bold text-gray-800">25 unités</p>
-              </div>
-
-              <div class="text-right">
-                <p class="text-xs text-gray-400">Prix unitaire</p>
-                <p class="mt-1 text-lg font-extrabold text-[#40961b]">120 DH</p>
-              </div>
-            </div>
-
-            <div class="mt-5 flex gap-2">
-              <button
-                class="flex cursor-pointer flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-600 transition hover:border-[#40961b] hover:bg-green-50 hover:text-[#40961b]"
-              >
-                <i class="fa-solid fa-eye"></i>
-                Détails
-              </button>
-
-              <button
-                class="flex cursor-pointer h-10 w-11 items-center justify-center rounded-xl bg-green-50 text-[#40961b] transition hover:bg-[#40961b] hover:text-white"
-              >
-                <i class="fa-solid fa-pen"></i>
-              </button>
-
-              <button
-                class="flex cursor-pointer h-10 w-11 items-center justify-center rounded-xl bg-red-50 text-red-500 transition hover:bg-red-500 hover:text-white"
-              >
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div class="relative h-52 overflow-hidden bg-green-50">
-            <img
-              src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1073&auto=format&fit=crop"
-              alt="Plante verte"
-              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-            />
-
-            <span
-              class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#40961b] shadow-sm"
-            >
-              Plante d'intérieur
-            </span>
-
-            <span
-              class="absolute right-4 top-4 rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700"
-            >
-              En stock
-            </span>
-          </div>
-
-          <div class="p-5">
-            <h3 class="text-lg font-extrabold text-gray-800">
-              Monstera Deliciosa
-            </h3>
-
-            <p class="mt-1 text-sm italic text-gray-400">Monstera deliciosa</p>
-
-            <div class="mt-4 flex items-center gap-2 text-sm text-gray-500">
-              <i class="fa-solid fa-sun text-amber-500"></i>
-              <span>Exposition :</span>
-              <span class="font-semibold text-gray-700">Mi-ombre</span>
-            </div>
-
-            <div
-              class="mt-4 flex items-center justify-between border-t border-gray-100 pt-4"
-            >
-              <div>
-                <p class="text-xs text-gray-400">Quantité disponible</p>
-                <p class="mt-1 text-lg font-bold text-gray-800">25 unités</p>
-              </div>
-
-              <div class="text-right">
-                <p class="text-xs text-gray-400">Prix unitaire</p>
-                <p class="mt-1 text-lg font-extrabold text-[#40961b]">120 DH</p>
-              </div>
-            </div>
-
-            <div class="mt-5 flex gap-2">
-              <button
-                class="flex cursor-pointer flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-600 transition hover:border-[#40961b] hover:bg-green-50 hover:text-[#40961b]"
-              >
-                <i class="fa-solid fa-eye"></i>
-                Détails
-              </button>
-
-              <button
-                class="flex cursor-pointer h-10 w-11 items-center justify-center rounded-xl bg-green-50 text-[#40961b] transition hover:bg-[#40961b] hover:text-white"
-              >
-                <i class="fa-solid fa-pen"></i>
-              </button>
-
-              <button
-                class="flex cursor-pointer h-10 w-11 items-center justify-center rounded-xl bg-red-50 text-red-500 transition hover:bg-red-500 hover:text-white"
-              >
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div class="relative h-52 overflow-hidden bg-green-50">
-            <img
-              src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1073&auto=format&fit=crop"
-              alt="Plante verte"
-              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-            />
-
-            <span
-              class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#40961b] shadow-sm"
-            >
-              Plante d'intérieur
-            </span>
-
-            <span
-              class="absolute right-4 top-4 rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700"
-            >
-              En stock
-            </span>
-          </div>
-
-          <div class="p-5">
-            <h3 class="text-lg font-extrabold text-gray-800">
-              Monstera Deliciosa
-            </h3>
-
-            <p class="mt-1 text-sm italic text-gray-400">Monstera deliciosa</p>
-
-            <div class="mt-4 flex items-center gap-2 text-sm text-gray-500">
-              <i class="fa-solid fa-sun text-amber-500"></i>
-              <span>Exposition :</span>
-              <span class="font-semibold text-gray-700">Mi-ombre</span>
-            </div>
-
-            <div
-              class="mt-4 flex items-center justify-between border-t border-gray-100 pt-4"
-            >
-              <div>
-                <p class="text-xs text-gray-400">Quantité disponible</p>
-                <p class="mt-1 text-lg font-bold text-gray-800">25 unités</p>
-              </div>
-
-              <div class="text-right">
-                <p class="text-xs text-gray-400">Prix unitaire</p>
-                <p class="mt-1 text-lg font-extrabold text-[#40961b]">120 DH</p>
-              </div>
-            </div>
-
-            <div class="mt-5 flex gap-2">
-              <button
-                class="flex cursor-pointer flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-600 transition hover:border-[#40961b] hover:bg-green-50 hover:text-[#40961b]"
-              >
-                <i class="fa-solid fa-eye"></i>
-                Détails
-              </button>
-
-              <button
-                class="flex cursor-pointer h-10 w-11 items-center justify-center rounded-xl bg-green-50 text-[#40961b] transition hover:bg-[#40961b] hover:text-white"
-              >
-                <i class="fa-solid fa-pen"></i>
-              </button>
-
-              <button
-                class="flex cursor-pointer h-10 w-11 items-center justify-center rounded-xl bg-red-50 text-red-500 transition hover:bg-red-500 hover:text-white"
-              >
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div class="relative h-52 overflow-hidden bg-green-50">
-            <img
-              src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1073&auto=format&fit=crop"
-              alt="Plante verte"
-              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-            />
-
-            <span
-              class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#40961b] shadow-sm"
-            >
-              Plante d'intérieur
-            </span>
-
-            <span
-              class="absolute right-4 top-4 rounded-full bg-green-100 px-3 py-1.5 text-xs font-bold text-green-700"
-            >
-              En stock
-            </span>
-          </div>
-
-          <div class="p-5">
-            <h3 class="text-lg font-extrabold text-gray-800">
-              Monstera Deliciosa
-            </h3>
-
-            <p class="mt-1 text-sm italic text-gray-400">Monstera deliciosa</p>
-
-            <div class="mt-4 flex items-center gap-2 text-sm text-gray-500">
-              <i class="fa-solid fa-sun text-amber-500"></i>
-              <span>Exposition :</span>
-              <span class="font-semibold text-gray-700">Mi-ombre</span>
-            </div>
-
-            <div
-              class="mt-4 flex items-center justify-between border-t border-gray-100 pt-4"
-            >
-              <div>
-                <p class="text-xs text-gray-400">Quantité disponible</p>
-                <p class="mt-1 text-lg font-bold text-gray-800">25 unités</p>
-              </div>
-
-              <div class="text-right">
-                <p class="text-xs text-gray-400">Prix unitaire</p>
-                <p class="mt-1 text-lg font-extrabold text-[#40961b]">120 DH</p>
-              </div>
-            </div>
-
-            <div class="mt-5 flex gap-2">
-              <button
-                class="flex cursor-pointer cursor-pointer flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-600 transition hover:border-[#40961b] hover:bg-green-50 hover:text-[#40961b]"
-              >
-                <i class="fa-solid fa-eye"></i>
-                Détails
-              </button>
-
-              <button
-                class="flex cursor-pointer cursor-pointer h-10 w-11 items-center justify-center rounded-xl bg-green-50 text-[#40961b] transition hover:bg-[#40961b] hover:text-white"
-              >
-                <i class="fa-solid fa-pen"></i>
-              </button>
-
-              <button
-                class="flex cursor-pointer cursor-pointer h-10 w-11 items-center justify-center rounded-xl bg-red-50 text-red-500 transition hover:bg-red-500 hover:text-white"
-              >
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </div>
-          </div>
-        </article>
-      </section>
+      <section
+        id="plantes"
+        class="grid grid-cols-4 gap-3 max-xl:grid-cols-1"
+      ></section>
     </section>
   </body>
 </html>
