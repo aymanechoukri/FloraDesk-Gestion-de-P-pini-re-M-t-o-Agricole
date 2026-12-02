@@ -217,7 +217,7 @@ function onclickUpdate() {
   });
   plantFormUpdate.addEventListener("submit", (e) => {
     e.preventDefault();
-    errors.fill();
+    errors.fill("");
 
     const isValid = validationForm(
       plantNameUpdate,
@@ -241,7 +241,7 @@ function onclickUpdate() {
     findPlan.scientificName = scientificNameUpdate.value.trim();
     findPlan.price = Number(plantPriceUpdate.value);
     findPlan.category = plantCategoryUpdate.value;
-    findPlan.exosition = plantExposureUpdate.value;
+    findPlan.exposure = plantExposureUpdate.value;
     findPlan.quantity = Number(plantQuantityUpdate.value);
 
     saveLocalStorage(plants);
