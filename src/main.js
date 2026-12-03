@@ -70,7 +70,7 @@ const relativeHumidity = document.querySelector("#relativeHumidity");
 const speed = document.querySelector("#speed");
 const weatherCode = document.querySelector("#weather-code");
 const search = document.querySelector("#search");
-const message = document.querySelector("#weather")
+const message = document.querySelector("#message-error");
 
 function getValue() {
   let valueSearchPlant = "";
@@ -290,11 +290,48 @@ function onclickRenderWeather() {
   submit.addEventListener("click", async () => {
     try {
       const pointe = await fetchGeocoding(search.value);
+
+      if (pointe?.error) {
+        if (pointe.status === 429) {
+          message.textContent = "Trop de requêtes. Veuillez patienter.";
+        } else if (pointe.status >= 500) {
+          message.textContent = "Erreur serveur. Veuillez réessayer plus tard.";
+        } else if (pointe.status === null) {
+          message.textContent = "Impossible de contacter le serveur.";
+        } else {
+          message.textContent = "Une erreur est survenue.";
+        }
+
+        return;
+      }
+
+      if (pointe === null) {
+        message.textContent =
+          "Ville introuvable. Veuillez vérifier le nom de la ville.";
+        return;
+      }
+
       const weather = await featchWeather(pointe.latitude, pointe.longitude);
-      if(pointe === null) {
-        message.innerHTML = `
-        
-        `
+      if (weather?.error) {
+        if (weather.status === 500) {
+          message.textContent =
+            "Erreur serveur météo. Veuillez réessayer plus tard.";
+        } else if (weather.status === 429) {
+          message.textContent = "Trop de requêtes météo. Veuillez patienter.";
+        } else if (weather.status === null) {
+          message.textContent = "Impossible de contacter le serveur météo.";
+        } else {
+          message.textContent =
+            "Une erreur est survenue lors du chargement de la météo.";
+        }
+
+        return;
+      }
+
+      if (weather === null) {
+        message.textContent =
+          "Impossible de récupérer les données météo. Veuillez réessayer.";
+        return;
       }
 
       renderWeather(
@@ -307,10 +344,20 @@ function onclickRenderWeather() {
         speed,
         weatherCode,
       );
+      message.textContent = "";
     } catch (err) {
-        console.error(err);
+      console.error(err);
+      message.textContent = "Une erreur est survenue. Veuillez réessayer.";
     }
   });
+}
+
+function onClickEnter() {
+    search.addEventListener("keydown", (e) => {
+        if(e.key === "Enter") {
+            submit.click();
+        }
+    })
 }
 
 getValue();
@@ -321,3 +368,4 @@ onClickDeleted();
 onclickUpdate();
 statistique();
 onclickRenderWeather();
+onClickEnter();
