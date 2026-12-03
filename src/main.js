@@ -6,10 +6,11 @@ import {
   Stock,
   TotalePrice,
 } from "./plants.js";
-import { closeModal, openModal, renderPlants } from "./ui.js";
+import { closeModal, openModal, renderPlants, renderWeather } from "./ui.js";
 import { fetchData } from "./plants.js";
 import { saveLocalStorage } from "./storage.js";
 import { validationForm } from "./validation.js";
+import { featchWeather, fetchGeocoding } from "./weather.js";
 
 const plants = await fetchData();
 let idPlant = null;
@@ -60,6 +61,16 @@ const errors = [];
 const references = document.querySelector("#references");
 const stock = document.querySelector("#stock");
 const totalPrice = document.querySelector("#totale-price");
+
+const city = document.querySelector("#city");
+const submit = document.querySelector("#submit");
+const temperature = document.querySelector("#temperature");
+const apparentTemperature = document.querySelector("#apparentTemperature");
+const relativeHumidity = document.querySelector("#relativeHumidity");
+const speed = document.querySelector("#speed");
+const weatherCode = document.querySelector("#weather-code");
+const search = document.querySelector("#search");
+const message = document.querySelector("#weather")
 
 function getValue() {
   let valueSearchPlant = "";
@@ -121,7 +132,7 @@ function controleModal() {
     plantExposureUpdate.value = findPlan.exposure;
     plantQuantityUpdate.value = findPlan.quantity;
 
-    statistique()
+    statistique();
   });
 }
 
@@ -199,7 +210,7 @@ function onClickDeleted() {
     deletedPlant(plants, idPlant);
     saveLocalStorage(plants);
     renderPlants(plants);
-    statistique()
+    statistique();
   });
 }
 
@@ -259,15 +270,47 @@ function onclickUpdate() {
     renderPlants(plants);
 
     modale2.classList.add("hidden");
-    document.body.style.overflow = "auto"
+    document.body.style.overflow = "auto";
     plantFormUpdate.reset();
   });
 }
 
 function statistique() {
-   references.textContent = References(plants);
-   stock.textContent = Stock(plants);
-   totalPrice.textContent = TotalePrice(plants) + " DH";
+  references.textContent = References(plants);
+  stock.textContent = Stock(plants);
+  totalPrice.textContent = TotalePrice(plants) + " DH";
+}
+
+const pointe = await fetchGeocoding("safi");
+console.log(pointe);
+const weather = await featchWeather(pointe.latitude, pointe.longitude);
+console.log(weather);
+
+function onclickRenderWeather() {
+  submit.addEventListener("click", async () => {
+    try {
+      const pointe = await fetchGeocoding(search.value);
+      const weather = await featchWeather(pointe.latitude, pointe.longitude);
+      if(pointe === null) {
+        message.innerHTML = `
+        
+        `
+      }
+
+      renderWeather(
+        pointe,
+        weather,
+        city,
+        temperature,
+        apparentTemperature,
+        relativeHumidity,
+        speed,
+        weatherCode,
+      );
+    } catch (err) {
+        console.error(err);
+    }
+  });
 }
 
 getValue();
@@ -277,3 +320,4 @@ pushPlantInArray();
 onClickDeleted();
 onclickUpdate();
 statistique();
+onclickRenderWeather();

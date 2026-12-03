@@ -164,3 +164,30 @@ export function closeModal(modal) {
   modal.classList.add("hidden");
   document.body.style.overflow = "auto";
 }
+
+export function renderWeather(pointer, weather, vill, temperature, apparentTemperature, relativeHumidity, windSpeed, weatherCode) {
+    vill.textContent = pointer.name;
+    temperature.textContent = weather.current.temperature_2m + weather.current_units.temperature_2m;
+    apparentTemperature.textContent = weather.current.apparent_temperature + weather.current_units.apparent_temperature;
+    relativeHumidity.textContent = weather.current.relative_humidity_2m + weather.current_units.relative_humidity_2m;
+    windSpeed.textContent = weather.current.wind_speed_10m + weather.current_units.wind_speed_10m;
+    const valueWeather = weather.current.weather_code;
+
+    if(valueWeather === 0) {
+        weatherCode.src = "./public/images/Glossy Sunny Weather Icon.png";
+    }else if(valueWeather >= 1 && valueWeather <= 2) {
+        weatherCode.src = "./public/images/Sun Behind Fluffy Clouds.png";
+    }else if(valueWeather === 3) {
+        weatherCode.src = "./public/images/Glossy Gray-Blue Cloud Icon.png";
+    }else if(valueWeather >= 45 && valueWeather <= 50) {
+        weatherCode.src = "./public/images/Soft Mist Cloud Icon.png";
+    }else if(valueWeather >= 51 && valueWeather <= 70) {
+        weatherCode.src = "./public/images/Glossy Storm Cloud with Rain.png";
+    }else if(valueWeather >= 71 && valueWeather <= 90) {
+        weatherCode.src = "./public/images/Glossy Storm Cloud with Rain.png";
+    }else if(valueWeather >= 95 && valueWeather >= 99) {
+        weatherCode.src = "./public/images/Neon Thunderstorm Cloud.png";
+    }else {
+        weatherCode.src = "./public/images/Unknown Weather Cloud.png";
+    }
+}
