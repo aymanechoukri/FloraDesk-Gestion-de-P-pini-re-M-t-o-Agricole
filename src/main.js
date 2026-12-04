@@ -281,10 +281,6 @@ function statistique() {
   totalPrice.textContent = TotalePrice(plants) + " DH";
 }
 
-const pointe = await fetchGeocoding("safi");
-console.log(pointe);
-const weather = await featchWeather(pointe.latitude, pointe.longitude);
-console.log(weather);
 
 function onclickRenderWeather() {
   submit.addEventListener("click", async () => {
