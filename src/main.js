@@ -1,12 +1,13 @@
 import {
   AddPlants,
   deletedPlant,
+  getPaginatedPlants,
   recherchAndFilterAndTriee,
   References,
   Stock,
   TotalePrice,
 } from "./plants.js";
-import { closeModal, openModal, renderPlants, renderWeather } from "./ui.js";
+import { closeModal, openModal, renderPagination, renderPlants, renderWeather } from "./ui.js";
 import { fetchData } from "./plants.js";
 import { saveLocalStorage } from "./storage.js";
 import { validationForm } from "./validation.js";
@@ -15,6 +16,14 @@ import { featchWeather, fetchGeocoding } from "./weather.js";
 const plants = await fetchData();
 let idPlant = null;
 let findPlan = null;
+
+let currentPage = 1;
+const itemsPerPage = 4;
+let filteredPlants = [];
+
+let valueSearchPlant = "";
+let valueCategory = "";
+let valueTrier = "";
 
 const searchPlant = document.querySelector("#search-plan");
 const categorier = document.querySelector("#categorier");
@@ -76,35 +85,30 @@ const etat = document.querySelector("#etat");
 const conseil = document.querySelector("#conseil");
 
 function getValue() {
-  let valueSearchPlant = "";
-  let valueCategory = "";
-  let valueTrier = "";
-
   function updateValue() {
-    return recherchAndFilterAndTriee(
+    filteredPlants = recherchAndFilterAndTriee(
       plants,
       valueSearchPlant,
       valueCategory,
       valueTrier,
     );
+    currentPage = 1;
+    displayPlants();
   }
 
   searchPlant.addEventListener("input", (e) => {
     valueSearchPlant = e.target.value;
-    const result = updateValue();
-    renderPlants(result);
+    updateValue();
   });
 
   categorier.addEventListener("change", (e) => {
     valueCategory = e.target.value;
-    const result = updateValue();
-    renderPlants(result);
+    updateValue();
   });
 
   trier.addEventListener("change", (e) => {
     valueTrier = e.target.value;
-    const result = updateValue();
-    renderPlants(result);
+    updateValue();
   });
 }
 
@@ -195,7 +199,7 @@ function pushPlantInArray() {
     );
     plants.push(newPlant);
     saveLocalStorage(plants);
-    renderPlants(plants);
+    updateFilteredPlants(true);
     modale.classList.add("hidden");
     document.body.style.overflow = "auto";
     plantForm.reset();
@@ -211,7 +215,11 @@ function onClickDeleted() {
     idPlant = Number(btnDelete.dataset.deleted);
     deletedPlant(plants, idPlant);
     saveLocalStorage(plants);
-    renderPlants(plants);
+    updateFilteredPlants(false);
+
+    const totalPages = Math.ceil(filteredPlants.length / itemsPerPage);
+    currentPage = Math.min(currentPage, Math.max(1, totalPages));
+    displayPlants();
     statistique();
   });
 }
@@ -269,11 +277,47 @@ function onclickUpdate() {
     findPlan.quantity = Number(plantQuantityUpdate.value);
 
     saveLocalStorage(plants);
-    renderPlants(plants);
+    updateFilteredPlants(true);
+    statistique();
 
     modale2.classList.add("hidden");
     document.body.style.overflow = "auto";
     plantFormUpdate.reset();
+  });
+}
+
+
+function updateFilteredPlants(resetPage = true) {
+  filteredPlants = recherchAndFilterAndTriee(
+    plants,
+    valueSearchPlant,
+    valueCategory,
+    valueTrier,
+  );
+
+  if (resetPage) currentPage = 1;
+}
+
+function displayPlants() {
+  const plantsToDisplay = getPaginatedPlants(
+    filteredPlants,
+    currentPage,
+    itemsPerPage,
+  );
+
+  renderPlants(plantsToDisplay);
+  renderPagination(filteredPlants.length, currentPage, itemsPerPage);
+}
+
+function handlePagination() {
+  const pagination = document.querySelector("#pagination");
+
+  pagination.addEventListener("click", (e) => {
+    const button = e.target.closest("button[data-page]");
+    if (!button || button.disabled) return;
+
+    currentPage = Number(button.dataset.page);
+    displayPlants();
   });
 }
 
@@ -361,7 +405,6 @@ function onClickEnter() {
 }
 
 getValue();
-renderPlants(plants);
 controleModal();
 pushPlantInArray();
 onClickDeleted();
@@ -369,3 +412,7 @@ onclickUpdate();
 statistique();
 onclickRenderWeather();
 onClickEnter();
+
+updateFilteredPlants();
+displayPlants();
+handlePagination();
