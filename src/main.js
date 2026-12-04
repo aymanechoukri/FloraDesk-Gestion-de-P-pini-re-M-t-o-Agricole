@@ -6,10 +6,11 @@ import {
   Stock,
   TotalePrice,
 } from "./plants.js";
-import { closeModal, openModal, renderPlants } from "./ui.js";
+import { closeModal, openModal, renderPlants, renderWeather } from "./ui.js";
 import { fetchData } from "./plants.js";
 import { saveLocalStorage } from "./storage.js";
 import { validationForm } from "./validation.js";
+import { featchWeather, fetchGeocoding } from "./weather.js";
 
 const plants = await fetchData();
 let idPlant = null;
@@ -60,6 +61,19 @@ const errors = [];
 const references = document.querySelector("#references");
 const stock = document.querySelector("#stock");
 const totalPrice = document.querySelector("#totale-price");
+
+const city = document.querySelector("#city");
+const submit = document.querySelector("#submit");
+const temperature = document.querySelector("#temperature");
+const apparentTemperature = document.querySelector("#apparentTemperature");
+const relativeHumidity = document.querySelector("#relativeHumidity");
+const speed = document.querySelector("#speed");
+const weatherCode = document.querySelector("#weather-code");
+const search = document.querySelector("#search");
+const message = document.querySelector("#message-error");
+
+const etat = document.querySelector("#etat");
+const conseil = document.querySelector("#conseil");
 
 function getValue() {
   let valueSearchPlant = "";
@@ -121,7 +135,6 @@ function controleModal() {
     plantExposureUpdate.value = findPlan.exposure;
     plantQuantityUpdate.value = findPlan.quantity;
 
-    statistique()
   });
 }
 
@@ -199,7 +212,7 @@ function onClickDeleted() {
     deletedPlant(plants, idPlant);
     saveLocalStorage(plants);
     renderPlants(plants);
-    statistique()
+    statistique();
   });
 }
 
@@ -259,15 +272,92 @@ function onclickUpdate() {
     renderPlants(plants);
 
     modale2.classList.add("hidden");
-    document.body.style.overflow = "auto"
+    document.body.style.overflow = "auto";
     plantFormUpdate.reset();
   });
 }
 
 function statistique() {
-   references.textContent = References(plants);
-   stock.textContent = Stock(plants);
-   totalPrice.textContent = TotalePrice(plants) + " DH";
+  references.textContent = References(plants);
+  stock.textContent = Stock(plants);
+  totalPrice.textContent = TotalePrice(plants) + " DH";
+}
+
+
+function onclickRenderWeather() {
+  submit.addEventListener("click", async () => {
+    try {
+      const pointe = await fetchGeocoding(search.value);
+
+      if (pointe?.error) {
+        if (pointe.status === 429) {
+          message.textContent = "Trop de requêtes. Veuillez patienter.";
+        } else if (pointe.status >= 500) {
+          message.textContent = "Erreur serveur. Veuillez réessayer plus tard.";
+        } else if (pointe.status === null) {
+          message.textContent = "Impossible de contacter le serveur.";
+        } else {
+          message.textContent = "Une erreur est survenue.";
+        }
+
+        return;
+      }
+
+      if (pointe === null) {
+        message.textContent =
+          "Ville introuvable. Veuillez vérifier le nom de la ville.";
+        return;
+      }
+
+      const weather = await featchWeather(pointe.latitude, pointe.longitude);
+      if (weather?.error) {
+        if (weather.status >= 500) {
+          message.textContent =
+            "Erreur serveur météo. Veuillez réessayer plus tard.";
+        } else if (weather.status === 429) {
+          message.textContent = "Trop de requêtes météo. Veuillez patienter.";
+        } else if (weather.status === null) {
+          message.textContent = "Impossible de contacter le serveur météo.";
+        } else {
+          message.textContent =
+            "Une erreur est survenue lors du chargement de la météo.";
+        }
+
+        return;
+      }
+
+      if (weather === null) {
+        message.textContent =
+          "Impossible de récupérer les données météo. Veuillez réessayer.";
+        return;
+      }
+
+      renderWeather(
+        pointe,
+        weather,
+        city,
+        temperature,
+        apparentTemperature,
+        relativeHumidity,
+        speed,
+        weatherCode,
+        etat,
+        conseil
+      );
+      message.textContent = "";
+    } catch (err) {
+      console.error(err);
+      message.textContent = "Une erreur est survenue. Veuillez réessayer.";
+    }
+  });
+}
+
+function onClickEnter() {
+    search.addEventListener("keydown", (e) => {
+        if(e.key === "Enter") {
+            submit.click();
+        }
+    })
 }
 
 getValue();
@@ -277,3 +367,5 @@ pushPlantInArray();
 onClickDeleted();
 onclickUpdate();
 statistique();
+onclickRenderWeather();
+onClickEnter();
