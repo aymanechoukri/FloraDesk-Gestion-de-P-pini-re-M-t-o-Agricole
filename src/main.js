@@ -200,6 +200,7 @@ function pushPlantInArray() {
     plants.push(newPlant);
     saveLocalStorage(plants);
     updateFilteredPlants(true);
+    displayPlants();
     modale.classList.add("hidden");
     document.body.style.overflow = "auto";
     plantForm.reset();
@@ -278,6 +279,7 @@ function onclickUpdate() {
 
     saveLocalStorage(plants);
     updateFilteredPlants(true);
+    displayPlants();
     statistique();
 
     modale2.classList.add("hidden");
