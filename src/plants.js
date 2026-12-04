@@ -86,3 +86,8 @@ export function Stock(plants) {
 export function TotalePrice(plants) {
     return plants.reduce((acc, plant) => acc + (plant.price * plant.quantity), 0)
 } 
+
+export function getPaginatedPlants(plants, currentPage, itemsPerPage) {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    return plants.slice(startIndex, startIndex + itemsPerPage);
+}
