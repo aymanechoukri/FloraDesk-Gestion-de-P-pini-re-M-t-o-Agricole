@@ -254,3 +254,58 @@ export function renderWeather(
     conseil.textContent = "Surveillez régulièrement l'état de vos plantes.";
   }
 }
+
+
+export function renderPagination(totalItems, currentPage, itemsPerPage) {
+  const pagination = document.querySelector("#pagination");
+  if (!pagination) return;
+
+  pagination.innerHTML = "";
+
+  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  if (totalPages <= 1) return;
+
+  const baseStyle =
+    "inline-flex min-w-10 h-10 items-center justify-center rounded-xl border px-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-green-100";
+  const normalStyle =
+    "border-gray-200 bg-white text-gray-600 hover:border-[#40961b] hover:bg-green-50 hover:text-[#40961b]";
+  const activeStyle =
+    "border-[#40961b] bg-[#40961b] text-white shadow-md shadow-green-900/15";
+  const disabledStyle =
+    "cursor-not-allowed border-gray-100 bg-gray-50 text-gray-300";
+
+  const createButton = (label, page, { active = false, disabled = false, ariaLabel = label } = {}) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.dataset.page = page;
+    button.setAttribute("aria-label", ariaLabel);
+    if (active) button.setAttribute("aria-current", "page");
+    button.disabled = disabled;
+    button.className = `${baseStyle} ${disabled ? disabledStyle : active ? activeStyle : normalStyle}`;
+    return button;
+  };
+
+  pagination.appendChild(
+    createButton("←", currentPage - 1, {
+      disabled: currentPage === 1,
+      ariaLabel: "Page précédente",
+    }),
+  );
+
+  for (let page = 1; page <= totalPages; page++) {
+    pagination.appendChild(
+      createButton(String(page), page, {
+        active: page === currentPage,
+        ariaLabel: `Page ${page}`,
+      }),
+    );
+  }
+
+  pagination.appendChild(
+    createButton("→", currentPage + 1, {
+      disabled: currentPage === totalPages,
+      ariaLabel: "Page suivante",
+    }),
+  );
+}
