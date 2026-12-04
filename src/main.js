@@ -309,7 +309,7 @@ function onclickRenderWeather() {
 
       const weather = await featchWeather(pointe.latitude, pointe.longitude);
       if (weather?.error) {
-        if (weather.status === 500) {
+        if (weather.status >= 500) {
           message.textContent =
             "Erreur serveur météo. Veuillez réessayer plus tard.";
         } else if (weather.status === 429) {

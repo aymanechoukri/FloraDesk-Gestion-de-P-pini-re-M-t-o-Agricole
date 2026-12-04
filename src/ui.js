@@ -185,7 +185,7 @@ export function renderWeather(pointer, weather, vill, temperature, apparentTempe
         weatherCode.src = "./public/images/Glossy Storm Cloud with Rain.png";
     }else if(valueWeather >= 71 && valueWeather <= 90) {
         weatherCode.src = "./public/images/Glossy Storm Cloud with Rain.png";
-    }else if(valueWeather >= 95 && valueWeather >= 99) {
+    }else if(valueWeather >= 95 && valueWeather <= 99) {
         weatherCode.src = "./public/images/Neon Thunderstorm Cloud.png";
     }else {
         weatherCode.src = "./public/images/Unknown Weather Cloud.png";

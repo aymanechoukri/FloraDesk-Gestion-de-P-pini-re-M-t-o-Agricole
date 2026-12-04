@@ -7,7 +7,8 @@ export async function fetchGeocoding(city) {
     let status = null;
     try {
         const dataStorage = getLocalStorageWeather();
-        if(dataStorage) {
+        if(dataStorage && dataStorage.name.toLowerCase() === city.trim().toLowerCase()) {
+            console.log("Geocoding: cash");
             return dataStorage;
         }
         const res = await fetch(`${URL1}?name=${city}&count=1&language=fr&format=json`);
@@ -35,7 +36,7 @@ export async function featchWeather(latitude, longitude) {
     let status = null;
     try {
         const dataStorage = getLocalStorageWeather2()
-        if(dataStorage) {
+        if(dataStorage && dataStorage.latitude === latitude && dataStorage.longitude === longitude) {
             return dataStorage;
         }
         const res = await fetch(`${URL2}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m`);
