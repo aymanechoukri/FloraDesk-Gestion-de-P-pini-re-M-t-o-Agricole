@@ -369,7 +369,7 @@
 
       <div class="h-[6vh]"></div>
 
-      <section class="grid grid-cols-2 gap-5 items-center max-xl:grid-cols-1">
+      <section class="grid grid-cols-1 gap-5 items-center max-xl:grid-cols-1">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <article
             class="group max-xl:w-full flex items-center gap-5 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -491,8 +491,8 @@
                   -
                 </h4>
 
-                <p class="mt-2 text-lg font-semibold text-white">
-                  Partiellement nuageux
+                <p id="etat" class="mt-2 text-lg font-semibold text-white">
+                  -
                 </p>
 
                 <p class="mt-1 text-sm text-white/70">
@@ -507,7 +507,7 @@
               />
             </div>
 
-            <div class="mt-7 grid grid-cols-2 gap-3">
+            <div class="mt-7 grid grid-cols-3 gap-3">
               <div
                 class="rounded-xl border border-white/20 bg-white/15 p-3 text-center backdrop-blur-md"
               >
@@ -522,6 +522,10 @@
                 <i class="fa-solid fa-wind text-xl text-white"></i>
                 <p class="mt-2 text-xs text-white/70">Vent</p>
                 <p id="speed" class="mt-1 font-bold text-white">-</p>
+              </div>
+              <div class="rounded-xl border border-white/20 bg-white/15 p-3 text-center backdrop-blur-md">
+                <p class="mt-2 text-xs text-white/70">Conseil</p>
+                <p id="conseil" class="mt-1 font-bold text-white">-</p>
               </div>
             </div>
           </div>

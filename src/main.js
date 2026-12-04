@@ -72,6 +72,9 @@ const weatherCode = document.querySelector("#weather-code");
 const search = document.querySelector("#search");
 const message = document.querySelector("#message-error");
 
+const etat = document.querySelector("#etat");
+const conseil = document.querySelector("#conseil");
+
 function getValue() {
   let valueSearchPlant = "";
   let valueCategory = "";
@@ -132,7 +135,6 @@ function controleModal() {
     plantExposureUpdate.value = findPlan.exposure;
     plantQuantityUpdate.value = findPlan.quantity;
 
-    statistique();
   });
 }
 
@@ -339,6 +341,8 @@ function onclickRenderWeather() {
         relativeHumidity,
         speed,
         weatherCode,
+        etat,
+        conseil
       );
       message.textContent = "";
     } catch (err) {

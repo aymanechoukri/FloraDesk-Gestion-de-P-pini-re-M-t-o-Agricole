@@ -165,29 +165,92 @@ export function closeModal(modal) {
   document.body.style.overflow = "auto";
 }
 
-export function renderWeather(pointer, weather, vill, temperature, apparentTemperature, relativeHumidity, windSpeed, weatherCode) {
-    vill.textContent = pointer.name;
-    temperature.textContent = weather.current.temperature_2m + weather.current_units.temperature_2m;
-    apparentTemperature.textContent = weather.current.apparent_temperature + weather.current_units.apparent_temperature;
-    relativeHumidity.textContent = weather.current.relative_humidity_2m + weather.current_units.relative_humidity_2m;
-    windSpeed.textContent = weather.current.wind_speed_10m + weather.current_units.wind_speed_10m;
-    const valueWeather = weather.current.weather_code;
+export function renderWeather(
+  pointer,
+  weather,
+  vill,
+  temperature,
+  apparentTemperature,
+  relativeHumidity,
+  windSpeed,
+  weatherCode,
+  etat,
+  conseil,
+) {
+  vill.textContent = pointer.name;
+  temperature.textContent =
+    weather.current.temperature_2m + weather.current_units.temperature_2m;
+  apparentTemperature.textContent =
+    weather.current.apparent_temperature +
+    weather.current_units.apparent_temperature;
+  relativeHumidity.textContent =
+    weather.current.relative_humidity_2m +
+    weather.current_units.relative_humidity_2m;
+  windSpeed.textContent =
+    weather.current.wind_speed_10m + weather.current_units.wind_speed_10m;
+  const valueWeather = weather.current.weather_code;
 
-    if(valueWeather === 0) {
-        weatherCode.src = "./public/images/Glossy Sunny Weather Icon.png";
-    }else if(valueWeather >= 1 && valueWeather <= 2) {
-        weatherCode.src = "./public/images/Sun Behind Fluffy Clouds.png";
-    }else if(valueWeather === 3) {
-        weatherCode.src = "./public/images/Glossy Gray-Blue Cloud Icon.png";
-    }else if(valueWeather >= 45 && valueWeather <= 50) {
-        weatherCode.src = "./public/images/Soft Mist Cloud Icon.png";
-    }else if(valueWeather >= 51 && valueWeather <= 70) {
-        weatherCode.src = "./public/images/Glossy Storm Cloud with Rain.png";
-    }else if(valueWeather >= 71 && valueWeather <= 90) {
-        weatherCode.src = "./public/images/Glossy Storm Cloud with Rain.png";
-    }else if(valueWeather >= 95 && valueWeather <= 99) {
-        weatherCode.src = "./public/images/Neon Thunderstorm Cloud.png";
-    }else {
-        weatherCode.src = "./public/images/Unknown Weather Cloud.png";
-    }
+  if (valueWeather === 0) {
+    weatherCode.src = "./public/images/Glossy Sunny Weather Icon.png";
+  } else if (valueWeather >= 1 && valueWeather <= 2) {
+    weatherCode.src = "./public/images/Sun Behind Fluffy Clouds.png";
+  } else if (valueWeather === 3) {
+    weatherCode.src = "./public/images/Glossy Gray-Blue Cloud Icon.png";
+  } else if (valueWeather >= 45 && valueWeather <= 50) {
+    weatherCode.src = "./public/images/Soft Mist Cloud Icon.png";
+  } else if (valueWeather >= 51 && valueWeather <= 70) {
+    weatherCode.src = "./public/images/Glossy Storm Cloud with Rain.png";
+  } else if (valueWeather >= 71 && valueWeather <= 90) {
+    weatherCode.src = "./public/images/Glossy Storm Cloud with Rain.png";
+  } else if (valueWeather >= 95 && valueWeather <= 99) {
+    weatherCode.src = "./public/images/Neon Thunderstorm Cloud.png";
+  } else {
+    weatherCode.src = "./public/images/Unknown Weather Cloud.png";
+  }
+
+
+  if (valueWeather === 0) {
+    etat.textContent = "Ciel dégagé";
+    conseil.textContent =
+      "Profitez du beau temps pour vérifier l'état des plantes et surveiller l'humidité du sol.";
+  } else if (valueWeather >= 1 && valueWeather <= 2) {
+    etat.textContent = "Partiellement nuageux";
+    conseil.textContent =
+      "Surveillez l'humidité du sol et adaptez l'arrosage aux besoins de chaque plante.";
+  } else if (valueWeather === 3) {
+    etat.textContent = "Couvert";
+    conseil.textContent =
+      "Vérifiez l'état des feuilles et assurez-vous que les plantes reçoivent suffisamment de lumière.";
+  } else if (valueWeather >= 45 && valueWeather <= 48) {
+    etat.textContent = "Brouillard";
+    conseil.textContent =
+      "Surveillez l'apparition de moisissures et favorisez une bonne circulation de l'air.";
+  } else if (valueWeather >= 51 && valueWeather <= 57) {
+    etat.textContent = "Bruine";
+    conseil.textContent =
+      "Réduisez l'arrosage si le sol est déjà humide et surveillez l'état des feuilles.";
+  } else if (valueWeather >= 61 && valueWeather <= 67) {
+    etat.textContent = "Pluie";
+    conseil.textContent =
+      "Vérifiez le drainage et évitez l'arrosage supplémentaire si le sol est suffisamment humide.";
+  } else if (valueWeather >= 71 && valueWeather <= 77) {
+    etat.textContent = "Neige";
+    conseil.textContent =
+      "Protégez les plantes sensibles au froid et surveillez leur état.";
+  } else if (valueWeather >= 80 && valueWeather <= 82) {
+    etat.textContent = "Averses";
+    conseil.textContent =
+      "Vérifiez que l'eau ne stagne pas autour des racines.";
+  } else if (valueWeather >= 85 && valueWeather <= 86) {
+    etat.textContent = "Averses de neige";
+    conseil.textContent =
+      "Protégez les plantes fragiles contre le froid et les précipitations.";
+  } else if (valueWeather >= 95 && valueWeather <= 99) {
+    etat.textContent = "Orage";
+    conseil.textContent =
+      "Sécurisez les équipements extérieurs et vérifiez les plantes après l'orage.";
+  } else {
+    etat.textContent = "Conditions inconnues";
+    conseil.textContent = "Surveillez régulièrement l'état de vos plantes.";
+  }
 }
