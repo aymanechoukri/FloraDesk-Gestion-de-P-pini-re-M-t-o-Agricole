@@ -23,7 +23,7 @@ export async function  fetchData() {
 
 export function recherchAndFilterAndTriee(plants, search, category, triee) {
     const resultSearchFilter =  plants.filter(plant => {
-        const searchName = plant.name.toLowerCase().includes(search.toLowerCase());
+        const searchName = plant.name.toLowerCase().includes(search.toLowerCase()) || plant.scientificName.toLowerCase().includes(search.toLowerCase());
         const filterCategory = category === "" || plant.category === category;
         return searchName && filterCategory;
     })

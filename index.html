@@ -48,7 +48,10 @@
       id="modale"
       class="flex items-center justify-center w-full min-h-screen fixed z-[999] top-0 backdrop-blur-[3px] bg-black/30 hidden"
     >
-      <form id="plant-form" class="w-2/5 animation-modal rounded-2xl bg-white p-8 shadow-xl">
+      <form
+        id="plant-form"
+        class="w-2/5 animation-modal rounded-2xl bg-white p-8 shadow-xl"
+      >
         <article class="mb-8 flex items-center justify-between">
           <div>
             <h2 class="text-2xl font-extrabold text-gray-800">
@@ -205,7 +208,10 @@
       id="modale2"
       class="flex items-center justify-center w-full min-h-screen fixed z-[999] top-0 backdrop-blur-[3px] bg-black/30 hidden"
     >
-      <form id="plant-form-update" class="w-2/5 animation-modal rounded-2xl bg-white p-8 shadow-xl">
+      <form
+        id="plant-form-update"
+        class="w-2/5 animation-modal rounded-2xl bg-white p-8 shadow-xl"
+      >
         <article class="mb-8 flex items-center justify-between">
           <div>
             <h2 class="text-2xl font-extrabold text-gray-800">
@@ -256,7 +262,10 @@
               placeholder="Ex : Monstera deliciosa"
               class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
             />
-            <span class="text-sm text-red-300" id="erorr-update-scientific"></span>
+            <span
+              class="text-sm text-red-300"
+              id="erorr-update-scientific"
+            ></span>
           </div>
 
           <div>
@@ -278,7 +287,10 @@
               <option value="Succulente">Succulente</option>
               <option value="Plante ornementale">Plante ornementale</option>
             </select>
-            <span class="text-sm text-red-300" id="erorr-update-category"></span>
+            <span
+              class="text-sm text-red-300"
+              id="erorr-update-category"
+            ></span>
           </div>
 
           <div>
@@ -297,8 +309,13 @@
               <option value="Plein soleil">Plein soleil</option>
               <option value="Mi-ombre">Mi-ombre</option>
               <option value="Ombre">Ombre</option>
+              <option value="Lumière vive">Lumière vive</option>
+              <option value="Lumière indirecte">Lumière indirecte</option>
             </select>
-            <span class="text-sm text-red-300" id="erorr-update-exposure"></span>
+            <span
+              class="text-sm text-red-300"
+              id="erorr-update-exposure"
+            ></span>
           </div>
 
           <div>
@@ -316,7 +333,10 @@
               placeholder="Ex : 10"
               class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#40961b] focus:ring-4 focus:ring-green-100"
             />
-            <span class="text-sm text-red-300" id="erorr-update-quantity"></span>
+            <span
+              class="text-sm text-red-300"
+              id="erorr-update-quantity"
+            ></span>
           </div>
 
           <div>
@@ -358,6 +378,31 @@
       </form>
     </section>
 
+    <section
+    id="confirme"
+      class="flex items-center justify-center w-full min-h-screen fixed z-[999] top-0 backdrop-blur-[3px] bg-black/30 hidden"
+    >
+      <article
+        class="grid grid-cols-2 gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-6 shadow-md"
+      >
+        <button
+        id="deleted"
+          type="button"
+          class="rounded-xl cursor-pointer bg-red-600 px-5 py-3 font-semibold text-white shadow-sm transition duration-200 hover:bg-red-700 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-emerald-200"
+        >
+          <i class="fa-solid fa-check mr-2"></i>
+          Confirmer
+        </button>
+
+        <button
+          type="button"
+          class="rounded-xl close-modal cursor-pointer border border-gray-300 bg-white px-5 py-3 font-semibold text-gray-600 transition duration-200 hover:border-red-300 hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-4 focus:ring-red-100"
+        >
+          <i class="fa-solid fa-xmark mr-2"></i>
+          Annuler
+        </button>
+      </article>
+    </section>
 
     <section id="home" class="p-20">
       <h2
@@ -440,7 +485,8 @@
         </div>
 
         <article
-          class="relative flex-1 overflow-hidden rounded-2xl bg-[url('./public/images/Sunny.png')] bg-cover bg-center bg-no-repeat p-7 shadow-xl"
+         id="container"
+          class="relative isolate flex-1 overflow-hidden rounded-2xl bg-[url('./public/images/Sunny.png')] bg-cover bg-center bg-no-repeat p-7 shadow-xl after:absolute after:inset-0 after:-z-10 after:bg-black/60 after:backdrop-blur-[3px]"
         >
           <div
             class="absolute inset-0 bg-gradient-to-br from-emerald-950/75 via-emerald-900/50 to-transparent"
@@ -465,7 +511,7 @@
               </div>
             </div>
 
-            <div class="mt-6  flex gap-2 rounded-xl bg-white/95 p-2 shadow-lg">
+            <div class="mt-6 flex gap-2 rounded-xl bg-white/95 p-2 shadow-lg">
               <i
                 class="fa-solid fa-magnifying-glass self-center pl-3 text-gray-400"
               ></i>
@@ -476,9 +522,17 @@
                 placeholder="Rechercher une ville..."
                 class="w-full bg-transparent px-2 py-2 text-sm text-gray-700 outline-none placeholder:text-gray-400"
               />
-              <button id="submit" class="bg-[#40961b] px-4 py-2 rounded-2xl cursor-pointer hover:scale-105 transition-all duration-300 font-medium text-white">Search</button>
+              <button
+                id="submit"
+                class="bg-[#40961b] px-4 py-2 rounded-2xl cursor-pointer hover:scale-105 transition-all duration-300 font-medium text-white"
+              >
+                Search
+              </button>
             </div>
-            <span id="message-error" class="text-red-500 ml-4 text-sm font-medium"></span>
+            <span
+              id="message-error"
+              class="text-red-500 ml-4 text-sm font-medium"
+            ></span>
 
             <div class="mt-6 flex items-center justify-between gap-4">
               <div>
@@ -491,16 +545,16 @@
                   -
                 </h4>
 
-                <p id="etat" class="mt-2 text-lg font-semibold text-white">
-                  -
-                </p>
+                <p id="etat" class="mt-2 text-lg font-semibold text-white">-</p>
 
                 <p class="mt-1 text-sm text-white/70">
-                  Température ressentie : <span id="apparentTemperature">-</span>
+                  Température ressentie :
+                  <span id="apparentTemperature">-</span>
                 </p>
               </div>
 
-              <img id="weather-code"
+              <img
+                id="weather-code"
                 src="./public/images/Sun Behind Fluffy Clouds.png"
                 alt="Soleil derrière des nuages"
                 class="w-36 shrink-0 drop-shadow-2xl transition duration-500 hover:scale-110"
@@ -509,7 +563,7 @@
 
             <div class="mt-7 grid grid-cols-3 gap-3">
               <div
-                class="rounded-xl border border-white/20 bg-white/15 p-3 text-center backdrop-blur-md"
+                class="rounded-xl border border-black/20 bg-black/15 p-3 text-center backdrop-blur-md"
               >
                 <i class="fa-solid fa-droplet text-xl text-sky-200"></i>
                 <p class="mt-2 text-xs text-white/70">Humidité</p>
@@ -517,14 +571,16 @@
               </div>
 
               <div
-                class="rounded-xl border border-white/20 bg-white/15 p-3 text-center backdrop-blur-md"
+                class="rounded-xl border border-black/20 bg-black/15 p-3 text-center backdrop-blur-md"
               >
                 <i class="fa-solid fa-wind text-xl text-white"></i>
                 <p class="mt-2 text-xs text-white/70">Vent</p>
                 <p id="speed" class="mt-1 font-bold text-white">-</p>
               </div>
-              <div class="rounded-xl border border-white/20 bg-white/15 p-3 text-center backdrop-blur-md">
-                <p class="mt-2 text-xs text-white/70">Conseil</p>
+              <div
+                class="rounded-xl border border-black/20 bg-black/15 p-3 text-center backdrop-blur-md"
+              >
+                <p class="mt-2 font-bold text-xs text-white/70">Conseil</p>
                 <p id="conseil" class="mt-1 font-bold text-white">-</p>
               </div>
             </div>
@@ -596,6 +652,7 @@
             <option value="Plante aromatique">Plantes aromatiques</option>
             <option value="Arbre fruitier">Arbres fruitiers</option>
             <option value="Succulente">Succulentes</option>
+            <option value="Plante ornementale">Plantes ornementales</option>
             <option value="Plante ornementale">Plantes ornementales</option>
           </select>
 
