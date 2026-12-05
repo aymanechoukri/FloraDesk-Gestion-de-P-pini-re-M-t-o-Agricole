@@ -10,10 +10,14 @@ import {
 import { closeModal, openModal, renderPagination, renderPlants, renderWeather } from "./ui.js";
 import { fetchData } from "./plants.js";
 import { saveLocalStorage } from "./storage.js";
-import { validationForm } from "./validation.js";
+import { validationForm, validationVille } from "./validation.js";
 import { featchWeather, fetchGeocoding } from "./weather.js";
 
 const plants = await fetchData();
+
+
+
+
 let idPlant = null;
 let findPlan = null;
 
@@ -84,6 +88,11 @@ const message = document.querySelector("#message-error");
 const etat = document.querySelector("#etat");
 const conseil = document.querySelector("#conseil");
 
+const confirme = document.querySelector("#confirme");
+const deleted = document.querySelector("#deleted");
+const loading = document.querySelector("#container");
+
+
 function getValue() {
   function updateValue() {
     filteredPlants = recherchAndFilterAndTriee(
@@ -121,8 +130,10 @@ function controleModal() {
     btn.addEventListener("click", () => {
       closeModal(modale);
       closeModal(modale2);
+      closeModal(confirme);
     });
   });
+
 
   container.addEventListener("click", (e) => {
     const btnUpdate = e.target.closest("[data-update]");
@@ -138,6 +149,16 @@ function controleModal() {
     plantCategoryUpdate.value = findPlan.category;
     plantExposureUpdate.value = findPlan.exposure;
     plantQuantityUpdate.value = findPlan.quantity;
+
+  });
+
+  container.addEventListener("click", (e) => {
+    const btnDelete = e.target.closest("[data-deleted]");
+    if (!btnDelete) return;
+    openModal(confirme);
+
+    idPlant = Number(btnDelete.dataset.deleted);
+    findPlan = plants.find((plant) => plant.id === idPlant);
 
   });
 }
@@ -209,11 +230,8 @@ function pushPlantInArray() {
 }
 
 function onClickDeleted() {
-  container.addEventListener("click", (e) => {
-    const btnDelete = e.target.closest("[data-deleted]");
-    if (!btnDelete) return;
+  deleted.addEventListener("click", () => {
 
-    idPlant = Number(btnDelete.dataset.deleted);
     deletedPlant(plants, idPlant);
     saveLocalStorage(plants);
     updateFilteredPlants(false);
@@ -222,6 +240,7 @@ function onClickDeleted() {
     currentPage = Math.min(currentPage, Math.max(1, totalPages));
     displayPlants();
     statistique();
+    closeModal(confirme);
   });
 }
 
@@ -332,18 +351,25 @@ function statistique() {
 
 function onclickRenderWeather() {
   submit.addEventListener("click", async () => {
+    const isValid = validationVille(search.value, message)
+    if(!isValid) return;
+  loading.classList.add("animate-pulse");
     try {
       const pointe = await fetchGeocoding(search.value);
 
       if (pointe?.error) {
         if (pointe.status === 429) {
           message.textContent = "Trop de requêtes. Veuillez patienter.";
+          loading.classList.remove("animate-pulse");
         } else if (pointe.status >= 500) {
           message.textContent = "Erreur serveur. Veuillez réessayer plus tard.";
+          loading.classList.remove("animate-pulse");
         } else if (pointe.status === null) {
           message.textContent = "Impossible de contacter le serveur.";
+          loading.classList.remove("animate-pulse");
         } else {
           message.textContent = "Une erreur est survenue.";
+          loading.classList.remove("animate-pulse");
         }
 
         return;
@@ -352,6 +378,7 @@ function onclickRenderWeather() {
       if (pointe === null) {
         message.textContent =
           "Ville introuvable. Veuillez vérifier le nom de la ville.";
+          loading.classList.remove("animate-pulse");
         return;
       }
 
@@ -360,13 +387,17 @@ function onclickRenderWeather() {
         if (weather.status >= 500) {
           message.textContent =
             "Erreur serveur météo. Veuillez réessayer plus tard.";
+            loading.classList.remove("animate-pulse");
         } else if (weather.status === 429) {
           message.textContent = "Trop de requêtes météo. Veuillez patienter.";
+          loading.classList.remove("animate-pulse");
         } else if (weather.status === null) {
           message.textContent = "Impossible de contacter le serveur météo.";
+          loading.classList.remove("animate-pulse");
         } else {
           message.textContent =
             "Une erreur est survenue lors du chargement de la météo.";
+            loading.classList.remove("animate-pulse");
         }
 
         return;
@@ -375,6 +406,7 @@ function onclickRenderWeather() {
       if (weather === null) {
         message.textContent =
           "Impossible de récupérer les données météo. Veuillez réessayer.";
+          loading.classList.remove("animate-pulse");
         return;
       }
 
@@ -390,10 +422,12 @@ function onclickRenderWeather() {
         etat,
         conseil
       );
+      loading.classList.remove("animate-pulse");
       message.textContent = "";
     } catch (err) {
       console.error(err);
       message.textContent = "Une erreur est survenue. Veuillez réessayer.";
+      loading.classList.remove("animate-pulse");
     }
   });
 }

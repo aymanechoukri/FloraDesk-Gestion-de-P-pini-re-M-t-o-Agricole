@@ -23,6 +23,7 @@ export function renderPlants(plants) {
   }
   plants.forEach((plant) => {
     const card = document.createElement("article");
+
     card.className =
       "group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
 
@@ -95,7 +96,7 @@ export function renderPlants(plants) {
 
     const quantityValue = document.createElement("p");
     quantityValue.textContent = `${plant.quantity} unités`;
-    quantityValue.className = "mt-1 text-lg font-bold text-gray-800";
+    quantityValue.className = "mt-1 text-lg font-bold text-gray-800 qunttity";
 
     quantityBox.append(quantityLabel, quantityValue);
 
@@ -118,14 +119,6 @@ export function renderPlants(plants) {
     const actions = document.createElement("div");
     actions.className = "mt-5 flex gap-2";
 
-    const detailsButton = document.createElement("button");
-    detailsButton.type = "button";
-    detailsButton.className =
-      "flex cursor-pointer flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-600 transition hover:border-[#40961b] hover:bg-green-50 hover:text-[#40961b]";
-
-    const eyeIcon = document.createElement("i");
-    eyeIcon.className = "fa-solid fa-eye";
-    detailsButton.append(eyeIcon, document.createTextNode("Détails"));
 
     const editButton = document.createElement("button");
     editButton.type = "button";
@@ -147,7 +140,7 @@ export function renderPlants(plants) {
     deleteIcon.className = "fa-solid fa-trash";
     deleteButton.appendChild(deleteIcon);
 
-    actions.append(detailsButton, editButton, deleteButton);
+    actions.append(editButton, deleteButton);
     info.appendChild(actions);
 
     card.appendChild(info);

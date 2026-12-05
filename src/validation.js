@@ -31,3 +31,15 @@ export function validationForm(name, spcielName, prix, category, exosition, quan
 
     return isValid;
 }
+
+export function validationVille(ville, erreur) {
+    let  isValid = true;
+    const villeRegex = /^[\p{L}\s'-]{2,50}$/u;
+
+    if(!villeRegex.test(ville.trim())) {
+        erreur = "vill incoreect";
+        isValid = false
+    }
+
+    return isValid;
+}
