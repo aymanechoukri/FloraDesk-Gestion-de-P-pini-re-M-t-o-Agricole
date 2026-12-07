@@ -44,6 +44,7 @@ const plantExposure = document.querySelector("#plant-exposure");
 const plantQuantity = document.querySelector("#plant-quantity");
 const plantPrice = document.querySelector("#plant-price");
 const plantForm = document.querySelector("#plant-form");
+const plantImg = document.querySelector("#plant-img");
 
 const container = document.querySelector("#plantes");
 
@@ -55,6 +56,7 @@ const plantExposureUpdate = document.querySelector("#plant-exposure-update");
 const plantQuantityUpdate = document.querySelector("#plant-quantity-update");
 const plantPriceUpdate = document.querySelector("#plant-price-update");
 const plantFormUpdate = document.querySelector("#plant-form-update");
+const plantImgUpdate = document.querySelector("#plant-img-update");
 
 const errorPrice = document.querySelector("#error-price");
 const erorrQuantity = document.querySelector("#erorr-quantity");
@@ -62,6 +64,7 @@ const erorrExposure = document.querySelector("#erorr-exposure");
 const erorrCategory = document.querySelector("#erorr-category");
 const erorrName2 = document.querySelector("#erorr-name2");
 const erorrName = document.querySelector("#erorr-name");
+const errorImg = document.querySelector("#error-img");
 
 const errorPriceUpdate = document.querySelector("#erorr-update-price");
 const erorrQuantityUpdate = document.querySelector("#erorr-update-quantity");
@@ -69,6 +72,8 @@ const erorrExposureUpdate = document.querySelector("#erorr-update-exposure");
 const erorrCategoryUpdate = document.querySelector("#erorr-update-category");
 const erorrName2Update = document.querySelector("#erorr-update-scientific");
 const erorrNameUpdate = document.querySelector("#erorr-name-update");
+const errorImgUpdate = document.querySelector("#error-img-update");
+
 const errors = [];
 
 const references = document.querySelector("#references");
@@ -149,6 +154,7 @@ function controleModal() {
     plantCategoryUpdate.value = findPlan.category;
     plantExposureUpdate.value = findPlan.exposure;
     plantQuantityUpdate.value = findPlan.quantity;
+    plantImgUpdate.value = findPlan.image
 
   });
 
@@ -183,13 +189,17 @@ function pushPlantInArray() {
   plantPrice.addEventListener("input", () => {
     errorPrice.textContent = "";
   });
+
   plantQuantity.addEventListener("input", () => {
     erorrQuantity.textContent = "";
   });
 
+    plantImg.addEventListener("input", () => {
+    errorImg.textContent = "";
+  });
+
   plantForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    errors.fill("");
 
     const isValid = validationForm(
       name,
@@ -198,6 +208,7 @@ function pushPlantInArray() {
       plantCategory,
       plantExposure,
       plantQuantity,
+      plantImg,
       errors,
     );
     erorrName.textContent = errors[0] || "";
@@ -206,6 +217,7 @@ function pushPlantInArray() {
     erorrQuantity.textContent = errors[3] || "";
     erorrCategory.textContent = errors[4] || "";
     erorrExposure.textContent = errors[5] || "";
+    errorImg.textContent = errors[6] || "";
     if (!isValid) {
       return;
     }
@@ -217,6 +229,7 @@ function pushPlantInArray() {
       plantCategory,
       plantExposure,
       plantQuantity,
+      plantImg
     );
     plants.push(newPlant);
     saveLocalStorage(plants);
@@ -267,9 +280,13 @@ function onclickUpdate() {
   plantQuantityUpdate.addEventListener("input", () => {
     erorrQuantityUpdate.textContent = "";
   });
+
+    plantImgUpdate.addEventListener("input", () => {
+    errorImgUpdate.textContent = "";
+  });
+
   plantFormUpdate.addEventListener("submit", (e) => {
     e.preventDefault();
-    errors.fill("");
 
     const isValid = validationForm(
       plantNameUpdate,
@@ -278,6 +295,7 @@ function onclickUpdate() {
       plantCategoryUpdate,
       plantExposureUpdate,
       plantQuantityUpdate,
+      plantImgUpdate,
       errors,
     );
     erorrNameUpdate.textContent = errors[0] || "";
@@ -286,6 +304,7 @@ function onclickUpdate() {
     erorrQuantityUpdate.textContent = errors[3] || "";
     erorrCategoryUpdate.textContent = errors[4] || "";
     erorrExposureUpdate.textContent = errors[5] || "";
+    errorImgUpdate.textContent = errors[6] || "";
     if (!isValid) return;
     console.log(isValid);
 
