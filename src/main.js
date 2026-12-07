@@ -42,6 +42,7 @@ const plantExposureUpdate = document.querySelector("#plant-exposure-update");
 const plantQuantityUpdate = document.querySelector("#plant-quantity-update");
 const plantPriceUpdate = document.querySelector("#plant-price-update");
 const plantFormUpdate = document.querySelector("#plant-form-update");
+const plantImgUpdate = document.querySelector("#plant-img-update");
 
 const errorPrice = document.querySelector("#error-price");
 const erorrQuantity = document.querySelector("#erorr-quantity");
@@ -57,6 +58,8 @@ const erorrExposureUpdate = document.querySelector("#erorr-update-exposure");
 const erorrCategoryUpdate = document.querySelector("#erorr-update-category");
 const erorrName2Update = document.querySelector("#erorr-update-scientific");
 const erorrNameUpdate = document.querySelector("#erorr-name-update");
+const errorImgUpdate = document.querySelector("#error-img-update");
+
 const errors = [];
 
 const references = document.querySelector("#references");
@@ -122,6 +125,7 @@ function controleModal() {
     plantCategoryUpdate.value = findPlan.category;
     plantExposureUpdate.value = findPlan.exposure;
     plantQuantityUpdate.value = findPlan.quantity;
+    plantImgUpdate.value = findPlan.image
 
     statistique()
   });
@@ -153,7 +157,7 @@ function pushPlantInArray() {
   });
 
     plantImg.addEventListener("input", () => {
-    erorrQuantity.textContent = "";
+    errorImg.textContent = "";
   });
 
   plantForm.addEventListener("submit", (e) => {
@@ -235,9 +239,13 @@ function onclickUpdate() {
   plantQuantityUpdate.addEventListener("input", () => {
     erorrQuantityUpdate.textContent = "";
   });
+
+    plantImgUpdate.addEventListener("input", () => {
+    errorImgUpdate.textContent = "";
+  });
+
   plantFormUpdate.addEventListener("submit", (e) => {
     e.preventDefault();
-    errors.fill("");
 
     const isValid = validationForm(
       plantNameUpdate,
@@ -246,6 +254,7 @@ function onclickUpdate() {
       plantCategoryUpdate,
       plantExposureUpdate,
       plantQuantityUpdate,
+      plantImgUpdate,
       errors,
     );
     erorrNameUpdate.textContent = errors[0] || "";
@@ -254,6 +263,7 @@ function onclickUpdate() {
     erorrQuantityUpdate.textContent = errors[3] || "";
     erorrCategoryUpdate.textContent = errors[4] || "";
     erorrExposureUpdate.textContent = errors[5] || "";
+    errorImgUpdate.textContent = errors[6] || "";
     if (!isValid) return;
     console.log(isValid);
 
