@@ -53,7 +53,7 @@ export function recherchAndFilterAndTriee(plants, search, category, triee) {
 
 }
 
-export function AddPlants(name, spcielName, prix, category, exosition, quantity) {
+export function AddPlants(name, spcielName, prix, category, exosition, quantity, img) {
     return {
         id: Date.now(),
         name: name.value.trim(),
@@ -62,7 +62,7 @@ export function AddPlants(name, spcielName, prix, category, exosition, quantity)
         category: category.value,
         exposure: exosition.value,
         quantity: Number(quantity.value),
-        image: ""
+        image: img.value.trim()
     };
 
 }

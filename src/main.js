@@ -30,6 +30,7 @@ const plantExposure = document.querySelector("#plant-exposure");
 const plantQuantity = document.querySelector("#plant-quantity");
 const plantPrice = document.querySelector("#plant-price");
 const plantForm = document.querySelector("#plant-form");
+const plantImg = document.querySelector("#plant-img");
 
 const container = document.querySelector("#plantes");
 
@@ -48,6 +49,7 @@ const erorrExposure = document.querySelector("#erorr-exposure");
 const erorrCategory = document.querySelector("#erorr-category");
 const erorrName2 = document.querySelector("#erorr-name2");
 const erorrName = document.querySelector("#erorr-name");
+const errorImg = document.querySelector("#error-img");
 
 const errorPriceUpdate = document.querySelector("#erorr-update-price");
 const erorrQuantityUpdate = document.querySelector("#erorr-update-quantity");
@@ -145,13 +147,17 @@ function pushPlantInArray() {
   plantPrice.addEventListener("input", () => {
     errorPrice.textContent = "";
   });
+
   plantQuantity.addEventListener("input", () => {
+    erorrQuantity.textContent = "";
+  });
+
+    plantImg.addEventListener("input", () => {
     erorrQuantity.textContent = "";
   });
 
   plantForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    errors.fill("");
 
     const isValid = validationForm(
       name,
@@ -160,6 +166,7 @@ function pushPlantInArray() {
       plantCategory,
       plantExposure,
       plantQuantity,
+      plantImg,
       errors,
     );
     erorrName.textContent = errors[0] || "";
@@ -168,6 +175,7 @@ function pushPlantInArray() {
     erorrQuantity.textContent = errors[3] || "";
     erorrCategory.textContent = errors[4] || "";
     erorrExposure.textContent = errors[5] || "";
+    errorImg.textContent = errors[6] || "";
     if (!isValid) {
       return;
     }
@@ -179,6 +187,7 @@ function pushPlantInArray() {
       plantCategory,
       plantExposure,
       plantQuantity,
+      plantImg
     );
     plants.push(newPlant);
     saveLocalStorage(plants);

@@ -1,7 +1,9 @@
-export function validationForm(name, spcielName, prix, category, exosition, quantity, errors) {
+export function validationForm(name, spcielName, prix, category, exosition, quantity, img, errors) {
     const regexName = /^[\p{L}\s'-]{2,50}$/u;
     const regexPrice = /^\d+(\.\d{1,2})?$/;
     const regexQuantity = /^\d+$/;
+    const urlRegex = /^https?:\/\/[a-zA-Z0-9-]+\.[a-zA-Z]{2,}/;
+
     let isValid = true;
 
     if(!regexName.test(name.value.trim())) {
@@ -27,6 +29,10 @@ export function validationForm(name, spcielName, prix, category, exosition, quan
     if(exosition.value === "") {
         isValid = false;
         errors[5] = "exosition incorrect"
+    }
+    if(!urlRegex.test(img.value.trim())) {
+        isValid = false;
+        errors[6] = "url incorrect"
     }
 
     return isValid;
